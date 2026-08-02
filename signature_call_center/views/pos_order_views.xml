@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit POS Order Form View to add Call Center Customer Information -->
+    <record id="view_pos_order_form_inherit_call_center" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.call.center</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <!-- Add new notebook page for Call Center Customer Information -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Call Center Customer" name="call_center_customer"
+                      invisible="not customer_name and not delivery_order_type">
+                    <group>
+                        <group string="Customer Information">
+                            <field name="customer_name" readonly="1"/>
+                            <field name="customer_mobile" readonly="1"/>
+                            <field name="customer_mobile2" readonly="1"/>
+                            <field name="customer_address" readonly="1"/>
+                        </group>
+
+                        <group string="Delivery Type">
+                            <field name="customer_call_center_id" readonly="1" invisible="1"/>
+                            <field name="delivery_order_type" readonly="1" string="Delivery Type"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Payment">
+                            <field name="payment_method" readonly="1"/>
+                        </group>
+                        <group string="Cancel Reason">
+                            <field name="cancel_reason" readonly="1"/>
+                        </group>
+
+                    </group>
+                    <group string="POS Configuration" invisible="1">
+                        <group>
+                            <field name="customer_pos_config_id" readonly="1" string="Delivery POS"/>
+                        </group>
+                        <group>
+                            <field name="customer_area_id" readonly="1"/>
+                        </group>
+
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="signature_call_center.TrackOrdersScreen">
+        <div class="track-orders-screen h-100 d-flex flex-column bg-100">
+
+            <!-- Header with filters and actions -->
+            <div class="screen-header bg-primary text-white p-3 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <h3 class="m-0"><i class="fa fa-list-alt me-2"/>Track Transferred Orders</h3>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-light" t-on-click="refresh">
+                        <i class="fa fa-refresh"/> Refresh
+                    </button>
+                    <button class="btn btn-light" t-on-click="close">
+                        <i class="fa fa-times"/> Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- Delivery Type Filter -->
+            <div class="filter-bar bg-300 p-2 d-flex gap-2 flex-wrap border-bottom">
+                <small class="text-muted align-self-center me-1">Delivery Type:</small>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterDeliveryType === 'all' ? 'btn-dark' : 'btn-outline-dark'"
+                        t-on-click="() => this.setDeliveryTypeFilter('all')">
+                    All
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.deliveryTypeCount('all')"/></span>
+                </button>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterDeliveryType === 'pickup' ? 'btn-primary' : 'btn-outline-primary'"
+                        t-on-click="() => this.setDeliveryTypeFilter('pickup')">
+                    <i class="fa fa-shopping-bag me-1"/>Pickup
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.deliveryTypeCount('pickup')"/></span>
+                </button>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterDeliveryType === 'home_delivery' ? 'btn-success' : 'btn-outline-success'"
+                        t-on-click="() => this.setDeliveryTypeFilter('home_delivery')">
+                    <i class="fa fa-home me-1"/>Home Delivery
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.deliveryTypeCount('home_delivery')"/></span>
+                </button>
+            </div>
+
+            <!-- Status Filter buttons -->
+            <div class="filter-bar bg-200 p-2 d-flex gap-2 flex-wrap">
+                <small class="text-muted align-self-center me-1">Status:</small>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterState === 'all' ? 'btn-primary' : 'btn-outline-primary'"
+                        t-on-click="() => this.setFilter('all')">
+                    All
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.stateCount('all')"/></span>
+                </button>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterState === 'hold' ? 'btn-dark' : 'btn-outline-dark'"
+                        t-on-click="() => this.setFilter('hold')">
+                    <i class="fa fa-pause-circle me-1"/>On Hold
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.stateCount('hold')"/></span>
+                </button>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterState === 'pending' ? 'btn-warning' : 'btn-outline-warning'"
+                        t-on-click="() => this.setFilter('pending')">
+                    Pending
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.stateCount('pending')"/></span>
+                </button>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterState === 'received' ? 'btn-info' : 'btn-outline-info'"
+                        t-on-click="() => this.setFilter('received')">
+                    Received
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.stateCount('received')"/></span>
+                </button>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterState === 'paid' ? 'btn-success' : 'btn-outline-success'"
+                        t-on-click="() => this.setFilter('paid')">
+                    Paid
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.stateCount('paid')"/></span>
+                </button>
+                <button class="btn btn-sm"
+                        t-att-class="state.filterState === 'cancelled' ? 'btn-secondary' : 'btn-outline-secondary'"
+                        t-on-click="() => this.setFilter('cancelled')">
+                    Cancelled
+                    <span class="badge bg-secondary ms-1"><t t-esc="this.stateCount('cancelled')"/></span>
+                </button>
+            </div>
+
+            <!-- Two-pane content -->
+            <div class="screen-content flex-grow-1 d-flex overflow-hidden">
+
+                <!-- Left pane: Order List -->
+                <div class="orders-list-pane flex-grow-1 d-flex flex-column p-3 border-end">
+
+                    <!-- Search bar -->
+                    <div class="search-bar mb-3">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search by order number, customer name, or mobile..."
+                               t-model="state.searchTerm"
+                               t-on-input="updateSearch"/>
+                    </div>
+
+                    <!-- Orders list -->
+                    <div class="orders-list flex-grow-1 overflow-auto">
+                        <t t-if="state.isLoading">
+                            <div class="text-center p-5">
+                                <i class="fa fa-spinner fa-spin fa-3x text-muted"/>
+                                <p class="mt-3 text-muted">Loading orders...</p>
+                            </div>
+                        </t>
+
+                        <t t-elif="filteredOrders.length === 0">
+                            <div class="text-center p-5">
+                                <i class="fa fa-inbox fa-3x text-muted"/>
+                                <p class="mt-3 text-muted">No orders found</p>
+                            </div>
+                        </t>
+
+                        <t t-else="">
+                            <t t-foreach="filteredOrders" t-as="order" t-key="order.id">
+                                <div class="order-card card mb-2 cursor-pointer"
+                                     t-att-class="this.isSelected(order) ? 'border-primary bg-primary bg-opacity-10' : ''"
+                                     t-on-click="() => this.selectOrder(order.id)">
+                                    <div class="card-body p-3">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h6 class="mb-1">
+                                                    <strong t-esc="order.name"/>
+                                                    <span class="badge ms-2"
+                                                          t-att-class="this.getStateBadgeClass(order.state)"
+                                                          t-esc="this.getStateLabel(order.state)"/>
+                                                </h6>
+                                                <div class="text-muted small">
+                                                    <i class="fa fa-user me-1"/>
+                                                    <t t-esc="order.customer_name || 'Walk-in Customer'"/>
+                                                </div>
+                                                <t t-if="order.customer_mobile">
+                                                    <div class="text-muted small">
+                                                        <i class="fa fa-phone me-1"/>
+                                                        <t t-esc="order.customer_mobile"/>
+                                                        <t t-if="order.customer_mobile2">
+                                                            <span class="ms-2">/ <t t-esc="order.customer_mobile2"/></span>
+                                                        </t>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                            <div class="text-end">
+                                                <div class="fw-bold" t-esc="this.formatCurrency(order.amount_total)"/>
+                                                <div class="text-muted small" t-esc="this.getTimeElapsed(order.create_date)"/>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between text-muted small">
+                                            <span>
+                                                <i class="fa fa-map-marker me-1"/>
+                                                <t t-esc="order.target_config_name || 'Unknown'"/>
+                                            </span>
+                                            <span>
+                                                <i class="fa fa-shopping-cart me-1"/>
+                                                <t t-esc="order.line_count"/> items
+                                            </span>
+                                        </div>
+                                        <t t-if="order.delivery_order_type">
+                                            <div class="mt-1">
+                                                <span t-att-class="order.delivery_order_type === 'pickup' ? 'badge text-bg-primary' : 'badge text-bg-success'">
+                                                    <i t-att-class="order.delivery_order_type === 'pickup' ? 'fa fa-shopping-bag me-1' : 'fa fa-home me-1'"/>
+                                                    <t t-esc="this.getDeliveryTypeLabel(order.delivery_order_type)"/>
+                                                </span>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Right pane: Order Details -->
+                <div class="order-details-pane d-flex flex-column p-3 bg-200 overflow-auto" style="width: 400px;">
+                    <t t-set="selectedOrder" t-value="this.getSelectedOrder()"/>
+
+
+                    <t t-if="selectedOrder">
+                        <h5 class="mb-3">Order Details</h5>
+
+                        <!-- Order Info Card -->
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <t t-esc="selectedOrder.name"/>
+                                    <span class="badge float-end"
+                                          t-att-class="this.getStateBadgeClass(selectedOrder.state)"
+                                          t-esc="this.getStateLabel(selectedOrder.state)"/>
+                                </h6>
+
+                                <div class="mb-2">
+                                    <small class="text-muted">Created:</small>
+                                    <div t-esc="this.formatDate(selectedOrder.create_date)"/>
+                                </div>
+
+                                <div class="mb-2">
+                                    <small class="text-muted">Time Elapsed:</small>
+                                    <div t-esc="this.getTimeElapsed(selectedOrder.create_date)"/>
+                                </div>
+
+                                <div class="mb-2">
+                                    <small class="text-muted">Target POS:</small>
+                                    <div t-esc="selectedOrder.target_config_name || 'Unknown'"/>
+                                </div>
+                                <t t-if="selectedOrder.delivery_order_type">
+                                    <div class="mb-2">
+                                        <small class="text-muted">Delivery Type:</small>
+                                        <div>
+                                            <span t-att-class="selectedOrder.delivery_order_type === 'pickup' ? 'badge text-bg-primary' : 'badge text-bg-success'">
+                                                <i t-att-class="selectedOrder.delivery_order_type === 'pickup' ? 'fa fa-shopping-bag me-1' : 'fa fa-home me-1'"/>
+                                                <t t-esc="this.getDeliveryTypeLabel(selectedOrder.delivery_order_type)"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </t>
+                                <div class="mb-2">
+                                    <small class="text-muted">Payment Method:</small>
+                                    <div>
+                                        <span t-att-class="selectedOrder.payment_method === 'visa' ? 'badge text-bg-info' : 'badge text-bg-secondary'">
+                                            <i t-att-class="selectedOrder.payment_method === 'visa' ? 'fa fa-credit-card me-1' : 'fa fa-money me-1'"/>
+                                            <t t-esc="selectedOrder.payment_method === 'visa' ? 'Visa' : 'Cash'"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Number Info Card -->
+                        <div class="card mb-3 border-info">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fa fa-hashtag text-info me-2"/>Order Number Info
+                                </h6>
+                                <div class="mb-2">
+                                    <small class="text-muted">Branch Tracking #:</small>
+                                    <div class="fw-bold" t-esc="selectedOrder.branch_tracking_number || '-'"/>
+                                </div>
+                                <div class="mb-2">
+                                    <small class="text-muted">Daily Tracking #:</small>
+                                    <div class="fw-bold" t-esc="selectedOrder.daily_branch_tracking_number || '-'"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Customer Info Card -->
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">Customer Information</h6>
+
+                                <div class="mb-2">
+                                    <small class="text-muted">Name:</small>
+                                    <div t-esc="selectedOrder.customer_name || 'Walk-in Customer'"/>
+                                </div>
+
+                                <t t-if="selectedOrder.customer_mobile">
+                                    <div class="mb-2">
+                                        <small class="text-muted">Mobile:</small>
+                                        <div t-esc="selectedOrder.customer_mobile"/>
+                                    </div>
+                                </t>
+                                <t t-if="selectedOrder.customer_mobile2">
+                                    <div class="mb-2">
+                                        <small class="text-muted">Mobile 2:</small>
+                                        <div t-esc="selectedOrder.customer_mobile2"/>
+                                    </div>
+                                </t>
+
+                                <t t-if="selectedOrder.customer_address">
+                                    <div class="mb-2">
+                                        <small class="text-muted">Address:</small>
+                                        <div t-esc="selectedOrder.customer_address"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Driver Info Card -->
+                        <t t-if="selectedOrder.driver_name">
+                            <div class="card mb-3 border-success">
+                                <div class="card-body">
+                                    <h6 class="card-title">
+                                        <i class="fa fa-motorcycle text-success me-2"/>
+                                        Driver Information
+                                    </h6>
+
+                                    <t t-if="selectedOrder.driver_name">
+                                        <div class="mb-2">
+                                            <small class="text-muted">Driver Name:</small>
+                                            <div class="fw-bold" t-esc="selectedOrder.driver_name"/>
+                                        </div>
+                                    </t>
+
+                                    <t t-if="selectedOrder.driver_phone">
+                                        <div class="mb-2">
+                                            <small class="text-muted">Driver Phone:</small>
+                                            <div class="fw-bold">
+                                                <i class="fa fa-phone me-1"/>
+                                                <t t-esc="selectedOrder.driver_phone"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Order Lines Card -->
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">Order Items (<t t-esc="selectedOrder.line_count"/>)</h6>
+
+                                <div class="order-lines" style="max-height: 200px; overflow-y: auto;">
+                                    <t t-foreach="selectedOrder.lines" t-as="line" t-key="line_index">
+                                        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                                            <div>
+                                                <div t-esc="line.product_name || line.full_product_name"/>
+                                                <small class="text-muted d-flex align-items-center gap-2">
+                                                    Qty: <t t-esc="line.qty"/>
+                                                    <t t-if="line.note">
+                                                        <span class="badge text-bg-warning fw-normal">
+                                                            <i class="fa fa-sticky-note me-1"/>
+                                                            <t t-esc="line.note"/>
+                                                        </span>
+                                                    </t>
+                                                </small>
+                                            </div>
+                                            <div class="text-end">
+                                                <t t-esc="this.formatCurrency(line.price_unit * line.qty)"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <div class="d-flex justify-content-between fw-bold mt-3 pt-3 border-top">
+                                    <span>Total:</span>
+                                    <span t-esc="this.formatCurrency(selectedOrder.amount_total)"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <t t-if="selectedOrder.note">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">Notes</h6>
+                                    <p class="mb-0" t-esc="selectedOrder.note"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-auto d-flex flex-column gap-2">
+                            <!-- Restore Order button (only for hold state) -->
+                            <t t-if="this.canRestoreOrder(selectedOrder)">
+                                <button class="btn btn-dark w-100" t-on-click="restoreOrder">
+                                    <i class="fa fa-undo me-2"/>Restore Order
+                                </button>
+                                <small class="text-muted d-block text-center">
+                                    Restore this order to continue editing and transfer
+                                </small>
+                            </t>
+
+                            <!-- Cancel button (only for pending/received) -->
+                            <t t-if="this.canCancelOrder(selectedOrder)">
+                                <button class="btn btn-danger w-100" t-on-click="cancelOrder">
+                                    <i class="fa fa-times-circle me-2"/>Cancel Order
+                                </button>
+                                <small class="text-muted d-block text-center">
+                                    Order can be canceled within edit window
+                                </small>
+                            </t>
+
+                            <!-- Info message for other states -->
+                            <t t-if="!this.canRestoreOrder(selectedOrder) and !this.canCancelOrder(selectedOrder)">
+                                <t t-set="message" t-value="this.getCancelEligibilityMessage(selectedOrder)"/>
+                                <t t-if="message">
+                                    <div class="alert alert-info mb-0">
+                                        <i class="fa fa-info-circle me-2"/>
+                                        <t t-esc="message"/>
+                                    </div>
+                                </t>
+                            </t>
+                        </div>
+                    </t>
+
+                    <t t-else="">
+                        <div class="text-center p-5">
+                            <i class="fa fa-hand-pointer-o fa-3x text-muted"/>
+                            <p class="mt-3 text-muted">Select an order to view details</p>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="signature_call_center.EditOrdersPopup">
+        <Dialog title="props.title" size="'lg'">
+            <div class="edit-orders-popup">
+                <!-- Search Bar -->
+                <div class="mb-3">
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Search by customer name, mobile, order #, or note..."
+                           t-model="state.searchTerm"
+                           t-on-input="(ev) => this.updateSearch(ev)"/>
+                </div>
+
+                <div class="order-list" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Mobile</th>
+                                <th>Target POS</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="filteredOrders" t-as="order" t-key="order.id">
+                                <tr t-att-class="{'table-primary': this.isSelected(order.id)}"
+                                    t-on-click="() => this.selectOrder(order.id)"
+                                    style="cursor: pointer;">
+                                    <td><t t-esc="order.name || order.id"/></td>
+                                    <td><t t-esc="order.customer_call_center_name || 'N/A'"/></td>
+                                    <td><t t-esc="order.customer_call_center_mobile || 'N/A'"/></td>
+                                    <td><t t-esc="order.target_pos_name || 'N/A'"/></td>
+                                    <td>
+                                        <span t-if="order.state === 'pending'" class="badge bg-warning text-dark">Pending</span>
+                                        <span t-elif="order.state === 'received'" class="badge bg-success">Received</span>
+                                        <span t-else="" class="badge bg-secondary"><t t-esc="order.state"/></span>
+                                    </td>
+                                    <td><t t-esc="this.formatDate(order.date_order)"/></td>
+                                    <td><t t-esc="order.lines ? order.lines.length : 0"/></td>
+                                    <td>$<t t-esc="this.calculateTotal(order)"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <t t-if="filteredOrders.length === 0">
+                        <div class="text-center py-3">
+                            <p class="text-muted">
+                                <t t-if="state.searchTerm">
+                                    No orders match your search
+                                </t>
+                                <t t-else="">
+                                    No editable orders found
+                                </t>
+                            </p>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <t t-set-slot="footer">
+                <button class="btn btn-primary"
+                        t-on-click="() => this.confirm()"
+                        t-att-disabled="!state.selectedOrderId">
+                    Load for Edit
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.cancel()">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

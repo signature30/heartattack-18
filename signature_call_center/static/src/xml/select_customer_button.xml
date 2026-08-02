@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="signature_call_center.SelectCustomerButton">
+        <button t-if="isVisible"
+                class="btn select-customer-btn"
+                t-att-class="{
+                    'btn-success': !pos.get_order()?.selected_customer_id,
+                    'btn-primary': pos.get_order()?.selected_customer_id
+                }"
+                t-on-click="onClick">
+            <div class="d-flex flex-column align-items-start text-start w-100">
+                <div class="d-flex align-items-center w-100">
+                    <i class="fa me-2" t-att-class="buttonIcon" />
+                    <strong><t t-esc="buttonLabel"/></strong>
+                </div>
+                <t t-if="pos.get_order()?.selected_customer_id and customerDetails">
+                    <small class="text-start w-100 mt-1" style="line-height: 1.2;">
+                        <div><i class="fa fa-phone me-1"/>
+                            <t t-esc="customerDetails.mobile"/>
+                        </div>
+                        <div t-if="customerDetails.address">
+                            <i class="fa fa-map-marker me-1"/>
+                            <t t-esc="customerDetails.address"/>
+                        </div>
+                        <div t-if="customerDetails.area">
+                            <i class="fa fa-location-arrow me-1"/>
+                            <t t-esc="customerDetails.area"/>
+                        </div>
+                    </small>
+                </t>
+            </div>
+        </button>
+    </t>
+</templates>

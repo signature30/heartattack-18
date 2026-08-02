@@ -1,0 +1,162 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_session_by_cashier_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20250428\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-03 16:15+0000\n"
+"PO-Revision-Date: 2026-01-03 16:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_session_by_cashier_report
+#: model:ir.actions.report,print_report_name:pos_session_by_cashier_report.pos_session_employee_xlsx
+msgid "'POS Cash Report by Employee - %s' % object.name"
+msgstr "'تقرير مبيعات الجلسة بالموظفين - %s' % object.name"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Cash"
+msgstr "نقدي"
+
+#. module: pos_session_by_cashier_report
+#: model:ir.actions.report,name:pos_session_by_cashier_report.pos_session_employee_xlsx
+#: model_terms:ir.ui.view,arch_db:pos_session_by_cashier_report.view_pos_session_form_employee_report
+msgid "Cash Report by Employee"
+msgstr "تقرير مبيعات الجلسة بالموظفين"
+
+#. module: pos_session_by_cashier_report
+#. odoo-javascript
+#: code:addons/pos_session_by_cashier_report/static/src/js/cash_move_popup.js:0
+msgid "Cash in/out of %s is ignored."
+msgstr ""
+
+#. module: pos_session_by_cashier_report
+#: model_terms:ir.ui.view,arch_db:pos_session_by_cashier_report.view_account_move_entry
+msgid "Cashier"
+msgstr ""
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Date: %s"
+msgstr "التاريخ: %s"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+#: model:ir.model.fields,field_description:pos_session_by_cashier_report.field_account_move__employee_id
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Gross Sales"
+msgstr "صافي قبل المصروفات"
+
+#. module: pos_session_by_cashier_report
+#: model:ir.model,name:pos_session_by_cashier_report.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Net Cash"
+msgstr "صافي درج الكاش"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Net Sales"
+msgstr "صافي المبيعات"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "No Orders have been made yet on this session"
+msgstr "لم يتم تنفيذ اي اوردرات في هذه الجلسة بعد"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Operational Cost"
+msgstr "مصروفات التشغيل"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Orders"
+msgstr "اوردرات"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "POS Session Employee Sales Report"
+msgstr "تقرير الجلسة بالموظفين"
+
+#. module: pos_session_by_cashier_report
+#: model:ir.model,name:pos_session_by_cashier_report.model_report_pos_session_by_cashier_report_pos_session_employee_xlsx
+msgid "POS Session Orders by Employee (XLSX)"
+msgstr "تقرير الجلسة بالموظفين XLSX"
+
+#. module: pos_session_by_cashier_report
+#: model:ir.model,name:pos_session_by_cashier_report.model_pos_session
+msgid "Point of Sale Session"
+msgstr "جلسة نقطة البيع"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Refunded"
+msgstr "المرتجعات"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Session No: %s"
+msgstr "رقم الجلسة: %s"
+
+#. module: pos_session_by_cashier_report
+#. odoo-javascript
+#: code:addons/pos_session_by_cashier_report/static/src/js/cash_move_popup.js:0
+msgid "Successfully made a cash %s of %s."
+msgstr ""
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/models/pos_session.py:0
+msgid "There is no cash payment method for this PoS Session"
+msgstr ""
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Total"
+msgstr "إجمالي"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Total Refunded Amount"
+msgstr "إجمالي بيعي المرتجعات"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Total Sales Amount"
+msgstr "إجمالي بيعي"
+
+#. module: pos_session_by_cashier_report
+#. odoo-python
+#: code:addons/pos_session_by_cashier_report/report/report_pos_session_by_employee_excel.py:0
+msgid "Visa"
+msgstr "فيزا"

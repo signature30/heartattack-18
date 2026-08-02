@@ -38,7 +38,6 @@
         "views/pos_order_type_views.xml",
         "views/pos_order_views.xml",
         "views/pos_config_setting_views.xml",
-        'views/pos_config_views.xml'
     ],
     "assets": {
         "point_of_sale._assets_pos": [

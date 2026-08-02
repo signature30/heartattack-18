@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_customer_call_center_user,customer.call.center user,model_customer_call_center,point_of_sale.group_pos_user,1,1,1,1
+access_customer_call_center_manager,customer.call.center manager,model_customer_call_center,point_of_sale.group_pos_manager,1,1,1,1
+access_customer_area_user,customer.area user,model_customer_area,point_of_sale.group_pos_user,1,0,0,0
+access_customer_area_manager,customer.area manager,model_customer_area,point_of_sale.group_pos_manager,1,1,1,1
+access_pos_transferred_order_user,pos.transferred.order user,model_pos_transferred_order,point_of_sale.group_pos_user,1,1,1,1
+access_pos_transferred_order_manager,pos.transferred.order manager,model_pos_transferred_order,point_of_sale.group_pos_manager,1,1,1,1

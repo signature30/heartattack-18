@@ -16,7 +16,7 @@
 
     'assets': {
         'point_of_sale._assets_pos': [
-            'pos_print_many_receipts/static/src/js/ManyReceiptScreen.js',
+            'pos_print_many_receipts/static/src/js/*.js',
         ],
     },
     'application':True,

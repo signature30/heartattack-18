@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- Use in POS Control Buttons -->
+    <t t-name="pw_pos_salesperson.ControlButtons" 
+       t-inherit="point_of_sale.ControlButtons" 
+       t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='props.showRemainingButtons']/div/OrderlineNoteButton" position="after">
+            <button t-att-class="buttonClass" t-on-click="onSalespersonClick">
+                <i class="fa fa-user me-1" role="img" aria-label="Salesperson" title="Set Sale Order" />
+                Salesperson
+            </button>
+        </xpath>
+    </t>
+
+    <!-- Salesperson Button component template -->
+    <t t-name="pw_pos_salesperson.SalespersonButton" owl="1">
+        <div class="control-button" t-on-click="onClick">
+            <i class="fa fa-user" role="img" aria-label="Salesperson" title="Salesperson" />
+            Salesperson
+        </div>
+    </t>
+
+
+     <t t-name="pw_pos_salesperson.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//ul[hasclass('info-list')]" position="after">
+
+            <t t-if="line.salesperson_name">
+                
+                <span class="text-end">
+                    <t t-if="line.salesperson_name_image_url">
+
+                        <img t-att-src="line.salesperson_name_image_url"
+                            style="width: 25px;height: 25px;border-radius: 16px;vertical-align: middle;}"
+                        />
+                    </t>
+                    <span class="px-2">
+                        <t t-esc="line.salesperson_name" />
+                    </span>
+
+                    <i class="fa fa-times remove_person"
+                        style="color:red;vertical-align: middle;cursor: pointer;ont-size: 23px; margin-bottom: 3px;"
+                        t-on-click="onRemoveSalesperson" />
+                </span>
+            </t>
+
+            <t t-if="!line.salesperson_name">
+                <span class="text-end">
+                    <i t-attf-class="fa fa-user-plus sale_person" style="color:orange"
+                        t-on-click="setSalesperson" />
+                </span>
+            </t>
+
+        </xpath>
+    </t> 
+
+
+    </templates>

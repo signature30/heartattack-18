@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_call_center_root"
+              name="Call Center"
+              web_icon="signature_call_center,static/description/icon.png"
+              sequence="50"/>
+    
+    <!-- Sub Menus -->
+    <menuitem id="menu_customer_call_center"
+              name="Customers"
+              parent="menu_call_center_root"
+              action="action_customer_call_center"
+              sequence="10"/>
+    
+    <menuitem id="menu_customer_area"
+              name="Service Areas"
+              parent="menu_call_center_root"
+              action="action_customer_area"
+              sequence="20"/>
+</odoo>

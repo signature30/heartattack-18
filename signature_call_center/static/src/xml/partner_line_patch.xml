@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- Patch PartnerList template to add Delivery Balance column header -->
+    <t t-name="signature_call_center.PartnerList" t-inherit="point_of_sale.PartnerList" t-inherit-mode="extension">
+        <!-- Add Delivery Balance column header after Balance header -->
+        <xpath expr="//th[hasclass('pos-right-align') and contains(text(), 'Balance')]" position="after">
+            <th class="pos-right-align py-2" t-if="isBalanceDisplayed">Delivery</th>
+        </xpath>
+    </t>
+
+    <!-- Patch PartnerLine template to add Delivery Balance column data -->
+    <t t-name="signature_call_center.PartnerLine" t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension">
+        <!-- Add Delivery Balance column data after the partner-line-balance column -->
+        <xpath expr="//td[hasclass('partner-line-balance')]" position="after">
+            <td class="partner-line-delivery-balance pos-right-align" t-if="props.isBalanceDisplayed">
+                <t t-esc="env.utils.formatCurrency(this.deliveryBalance)"/>
+            </td>
+        </xpath>
+    </t>
+
+</templates>

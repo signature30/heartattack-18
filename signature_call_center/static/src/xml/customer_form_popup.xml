@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="signature_call_center.CustomerFormPopup">
+        <Dialog title="props.title" size="'md'">
+            <div class="customer-form-popup">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Customer Name <span class="text-danger">*</span></label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Enter customer name"
+                               t-model="state.customer_name"
+                               required="required"/>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Mobile <span class="text-danger">*</span></label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Enter mobile number"
+                               t-model="state.mobile"
+                               required="required"/>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Mobile 2</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Enter second mobile number"
+                               t-model="state.mobile2"/>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Address<span class="text-danger">*</span></label>
+                        <textarea class="form-control"
+                                  rows="2"
+                                  placeholder="Enter address"
+                                  t-model="state.address"
+                                  required="required"/>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Area</label>
+                        <select class="form-select"
+                                t-model.number="state.area_id">
+                            <option value="0">-- Select Area --</option>
+                            <t t-foreach="props.areas" t-as="area" t-key="area.id">
+                                <option t-att-value="area.id">
+                                    <t t-esc="area.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Address 2</label>
+                        <textarea class="form-control"
+                                  rows="2"
+                                  placeholder="Enter second address"
+                                  t-model="state.address2"/>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Area 2</label>
+                        <select class="form-select"
+                                t-model.number="state.area2_id">
+                            <option value="0">-- Select Area 2 --</option>
+                            <t t-foreach="props.areas" t-as="area" t-key="area.id">
+                                <option t-att-value="area.id">
+                                    <t t-esc="area.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Note</label>
+                        <textarea class="form-control"
+                                  rows="2"
+                                  placeholder="Enter notes"
+                                  t-model="state.note"/>
+                    </div>
+                </div>
+            </div>
+
+            <t t-set-slot="footer">
+                <button class="btn btn-primary"
+                        t-on-click="() => this.confirm()"
+                        t-att-disabled="!isValid">
+                    Save
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.cancel()">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

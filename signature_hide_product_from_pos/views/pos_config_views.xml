@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend POS Config Form View -->
+<!--    <record id="view_pos_config_form_inherit_hide_product" model="ir.ui.view">-->
+<!--        <field name="name">pos.config.form.inherit.hide.product</field>-->
+<!--        <field name="model">pos.config</field>-->
+<!--        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//div[@name='button_box']" position="inside">-->
+<!--                <button name="%(action_hide_product_pos)d" -->
+<!--                        type="action" -->
+<!--                        class="oe_stat_button" -->
+<!--                        icon="fa-eye-slash"-->
+<!--                        context="{'default_pos_config_id': active_id}">-->
+<!--                    <div class="o_stat_info">-->
+<!--                        <span class="o_stat_text">Hidden Products</span>-->
+<!--                    </div>-->
+<!--                </button>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+</odoo>

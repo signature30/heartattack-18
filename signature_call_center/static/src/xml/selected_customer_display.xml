@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="signature_call_center.SelectedCustomerDisplay">
+        <div t-if="isVisible" class="selected-customer-display alert alert-info mb-2">
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1">
+                    <h6 class="mb-1">
+                        <i class="fa fa-user-check me-2"/>
+                        <strong t-esc="customerData.name"/>
+                    </h6>
+                    <div class="customer-details small">
+                        <div>
+                            <i class="fa fa-phone me-1"/>
+                            <span t-esc="customerData.mobile"/>
+                        </div>
+                        <div t-if="customerData.address">
+                            <i class="fa fa-map-marker me-1"/>
+                            <span t-esc="customerData.address"/>
+                        </div>
+                        <div t-if="customerData.area">
+                            <i class="fa fa-location-arrow me-1"/>
+                            <span t-esc="customerData.area"/>
+                        </div>
+                        <div t-if="customerData.deliveryType" class="mt-1">
+                            <span class="badge bg-primary">
+                                <t t-if="customerData.deliveryType === 'home_delivery'">
+                                    Home Delivery
+                                </t>
+                                <t t-if="customerData.deliveryType === 'pickup'">
+                                    Pickup
+                                </t>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

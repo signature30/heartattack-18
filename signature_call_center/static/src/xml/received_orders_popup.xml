@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="signature_call_center.ReceivedOrdersPopup">
+        <Dialog title="props.title" size="'lg'">
+            <div class="received-orders-popup">
+                <div class="order-list" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="props.orders" t-as="order" t-key="order.id">
+                                <tr t-att-class="{'table-primary': this.isSelected(order.id)}"
+                                    t-on-click="() => this.selectOrder(order.id)"
+                                    style="cursor: pointer;">
+                                    <td><t t-esc="order.name || order.id"/></td>
+                                    <td><t t-esc="order.partner_name || 'Walk-in Customer'"/></td>
+                                    <td><t t-esc="this.formatDate(order.date_order)"/></td>
+                                    <td><t t-esc="order.lines ? order.lines.length : 0"/></td>
+                                    <td>$<t t-esc="this.calculateTotal(order)"/></td>
+                                    <td><t t-esc="order.note || ''"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    
+                    <t t-if="props.orders.length === 0">
+                        <div class="text-center py-3">
+                            <p class="text-muted">No received orders found</p>
+                        </div>
+                    </t>
+                </div>
+            </div>
+            
+            <t t-set-slot="footer">
+                <button class="btn btn-primary"
+                        t-on-click="() => this.confirm()"
+                        t-att-disabled="!state.selectedOrderId">
+                    Load Order
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.cancel()">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

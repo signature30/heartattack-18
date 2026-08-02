@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!--
+        Extend ProductCard to show an "Unavailable" overlay when the product
+        is hidden in the call center's target branch POS session.
+        The overlay captures all pointer events so the card cannot be clicked.
+    -->
+    <t t-name="point_of_sale.ProductCard" t-inherit="point_of_sale.ProductCard"
+       t-inherit-mode="extension">
+
+        <xpath expr="//article" position="inside">
+            <t t-if="isHiddenInTargetPos">
+                <div class="position-absolute top-0 start-0 w-100 h-100 rounded-3
+                            d-flex align-items-center justify-content-center"
+                     t-on-click.stop="() => {}"
+                     style="background: rgba(0,0,0,0.18); z-index: 5; cursor: not-allowed;">
+                    <span class="badge text-bg-danger px-2 py-1">
+                        <i class="fa fa-ban me-1"/>Unavailable
+                    </span>
+                </div>
+            </t>
+        </xpath>
+
+    </t>
+
+</templates>

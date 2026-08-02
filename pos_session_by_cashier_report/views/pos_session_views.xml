@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_pos_session_form_employee_report" model="ir.ui.view">
+        <field name="name">pos.session.form.employee.report</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+                <button
+                    name="%(pos_session_employee_xlsx)d"
+                    string="Cash Report by Employee"
+                    type="action"
+                    class="btn-primary"
+                />
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

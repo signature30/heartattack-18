@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="signature_call_center.DeliveryOrderTypePopup">
+        <Dialog title="props.title" size="'sm'">
+            <div class="delivery-order-type-popup">
+                <div class="btn-group w-100 mb-3">
+                    <button class="btn btn-outline-primary w-50"
+                            t-att-class="{'active': state.selectedType === 'home_delivery'}"
+                            t-on-click="() => this.selectType('home_delivery')">
+                        Home Delivery
+                    </button>
+                    <button class="btn btn-outline-primary w-50"
+                            t-att-class="{'active': state.selectedType === 'pickup'}"
+                            t-on-click="() => this.selectType('pickup')">
+                        Pickup
+                    </button>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary"
+                        t-on-click="() => this.confirm()">
+                    Apply
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.cancel()">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
+

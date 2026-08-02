@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_account_move_entry" model="ir.ui.view">
+        <field name="name">account.move.form.entry.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_left_group']" position="inside">
+                <label for="employee_id" string="Cashier" invisible="not pos_session_ids"/>
+                <field nolabel="1" name="employee_id" invisible="not pos_session_ids" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

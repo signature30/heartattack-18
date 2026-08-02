@@ -5,31 +5,22 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <block id="restaurant_section" position="after">
+            <xpath expr="//block[@id='restaurant_section']" position="after">
                 <block title="POS Order Types" id="pos_order_type">
-                    <div class="col-12 col-lg-6 o_setting_box">
-                        <div class="o_setting_left_pane">
-                            <field name="allow_pos_order_type"/>
-                        </div>
-                        <div class="o_setting_right_pane">
-                            <label for="allow_pos_order_type"/>
-                            <div class="text-muted">
-                                set order type in pos order
-                            </div>
-                            <div class="content-group mt16" invisible='allow_pos_order_type ==  False'>
-                                <div class="row">
-                                    <label for="pos_order_type_ids"/>
-                                    <field name="pos_order_type_ids" widget="many2many_tags"/>
-                                </div>
-                                <div class="row">
-                                    <label for="pos_default_order_type_id"/>
-                                    <field name="pos_default_order_type_id" widget="many2one"/>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <setting help="Allow Order type in POS">
+                        <field name="allow_pos_order_type"/>                        
+                    </setting>
+                    <setting help="Mandatory set order type in pos order" invisible='allow_pos_order_type ==  False'>
+                    <field name="pos_order_type_mandatory"/>                            
+                    </setting>
+                    <setting help="Choose order types" invisible='allow_pos_order_type ==  False'>
+                        <field name="pos_order_type_ids" widget="many2many_tags"/>                        
+                    </setting>
+                    <setting help="Choose Default order type" invisible='allow_pos_order_type ==  False'>
+                        <field name="pos_default_order_type_id"/>                        
+                    </setting>
                 </block>
-            </block>
+             </xpath>
         </field>
     </record>
 </odoo>

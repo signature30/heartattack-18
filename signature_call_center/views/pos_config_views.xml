@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit POS Config Form View -->
+    <record id="view_pos_config_form_inherit_call_center" model="ir.ui.view">
+        <field name="name">pos.config.form.inherit.call.center</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <group string="Call Center Settings" name="call_center_settings" invisible="1">
+                    <field name="is_call_center" invisible="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="pos_disable_options_form_view" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_interface_section']" position="after">
+                <h2>Call Center</h2>
+                <div class="row mt16 o_settings_container" id="pos_access_rights">
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name='is_call_center'/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="is_call_center"/>
+                            <div class="text-muted">
+                                Is Call Center
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box" invisible="not is_call_center">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <label for="edit_time_minutes" string="Edit Time (Minutes)"/>
+                            <div class="text-muted">
+                                Time window in minutes to allow editing transferred orders
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="edit_time_minutes" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h2>Receiving POS</h2>
+                <div class="row mt16 o_settings_container" id="pos_access_rights">
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name='auto_receive_orders'/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="auto_receive_orders"/>
+                            <div class="text-muted">
+                                Automatically receive and send transferred orders to preparation
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box" invisible="not auto_receive_orders">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <label for="order_check_interval" string="Order Check Interval (seconds)"/>
+                            <div class="text-muted">
+                                How often to check for new transferred orders
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="order_check_interval" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h2>Delivery / Restaurant Services</h2>
+                <div class="row mt16 o_settings_container" id="pos_delivery_restaurant">
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="is_delivery_active"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="is_delivery_active"/>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="is_restaurant_active"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="is_restaurant_active"/>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box" invisible="not is_delivery_active and not is_restaurant_active">
+                        <div class="o_setting_right_pane">
+                            <label for="service_amount"/>
+                            <div class="text-muted">
+                                Amount for the active service
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="service_amount" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box" invisible="not is_delivery_active">
+                        <div class="o_setting_right_pane">
+                            <label for="delivery_journal_id"/>
+                            <div class="text-muted">
+                                Journal for delivery fee entries (defaults to POS journal if not set)
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="delivery_journal_id" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box" invisible="not is_delivery_active">
+                        <div class="o_setting_right_pane">
+                            <label for="analytic_distribution"/>
+                            <div class="text-muted">
+                                Analytic distribution to be applied to delivery fee journal entries
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="analytic_distribution" widget="analytic_distribution"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

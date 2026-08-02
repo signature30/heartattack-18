@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="point_of_sale.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <!-- Add custom buttons after SelectPartnerButton (main bar) -->
+        <!-- Workflow: Delivery Type → Select Customer → Transfer → Edit → Track -->
+        <xpath expr="//SelectPartnerButton" position="after">
+            <DeliveryOrderTypeButton t-if="!props.showRemainingButtons and pos.config.is_call_center" />
+            <SelectCustomerButton t-if="!props.showRemainingButtons and pos.config.is_call_center" />
+            <TransferButton t-if="!props.showRemainingButtons and pos.config.is_call_center" />
+            <EditOrdersButton t-if="!props.showRemainingButtons and pos.config.is_call_center" />
+            <TrackOrdersButton t-if="!props.showRemainingButtons and pos.config.is_call_center" />
+            <ReceivedOrdersButton t-if="!props.showRemainingButtons and !pos.config.is_call_center" />
+        </xpath>
+        <!-- Hold Order button inside the Actions modal, after the Tax (fiscal position) button -->
+        <xpath expr="//button[hasclass('o_fiscal_position_button')]" position="after">
+            <HoldOrderButton t-if="pos.config.is_call_center" />
+        </xpath>
+    </t>
+</templates>

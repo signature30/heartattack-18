@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add smart button to POS Session form view -->
+    <record id="view_pos_session_form_inherit_hide_products" model="ir.ui.view">
+        <field name="name">pos.session.form.inherit.hide.products</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_hidden_products"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-eye-slash"
+                        invisible="hide_product_count == 0">
+                    <field name="hide_product_count" widget="statinfo" string="Hidden Products"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

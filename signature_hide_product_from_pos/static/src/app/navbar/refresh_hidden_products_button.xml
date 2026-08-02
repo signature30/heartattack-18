@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- Add refresh button to navbar -->
+    <t t-name="signature_hide_product.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('status-buttons')]" position="inside">
+            <button class="btn btn-light btn-sm"
+                    t-on-click="refreshHiddenProducts"
+                    title="Refresh Hidden Products">
+                <i class="fa fa-refresh"/>
+                <span class="d-none d-md-inline ms-1">Refresh</span>
+            </button>
+        </xpath>
+    </t>
+
+</templates>

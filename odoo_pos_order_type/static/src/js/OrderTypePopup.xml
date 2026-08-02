@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
-    
     <t t-name="odoo_pos_order_type.OrderTypePopup">
         <Dialog size="'sm'" title="props.title">
             <t t-slot="default">
@@ -9,10 +8,12 @@
                         <table class='ordertypes'>
                             <tbody>
                                 <t t-foreach="state.types" t-as="type" t-key="type.id">
-                                    <tr t-attf-class="#{ state.selected == type['id'] ? 'o_ordertype_selected_x' : ''} o_order_types mb-0 ps-4" 
-                                        t-att-data-name="type['name']" t-att-data-id="type['id']" t-on-click="(event) => this.onClickOrderType(event)">
+                                    <tr t-attf-class="#{ state.selectedId == type.id ? 'o_ordertype_selected' : ''} o_order_types mb-0 ps-4" 
+                                        t-att-data-name="type.name" 
+                                        t-att-data-id="type.id" 
+                                        t-on-click="(event) => this.onClickOrderType(event)">
                                         <td>
-                                            <span t-esc="type['name']" />
+                                            <span t-esc="type.name" />
                                         </td>
                                     </tr>
                                 </t>
@@ -22,7 +23,8 @@
                 </t>
             </t>
             <t t-set-slot="footer">
-                <div t-attf-class="#{ state.dataset and state.dataset.id  ? '' : 'd-none'} button confirm highlight btn btn-lg btn-primary" t-on-click="confirm">
+                <div t-attf-class="#{ state.selectedId ? '' : 'd-none'} button confirm highlight btn btn-lg btn-primary" 
+                     t-on-click="confirm">
                     <t t-esc="props.confirmText" />
                 </div>
                 <div class="button cancel btn btn-lg btn-secondary" t-on-click="cancel">
@@ -31,5 +33,4 @@
             </t>
         </Dialog>
     </t>
-
 </templates>

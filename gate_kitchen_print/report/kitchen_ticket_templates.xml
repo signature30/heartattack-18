@@ -3,30 +3,36 @@
         <t t-call="web.basic_layout">
             <t t-foreach="docs" t-as="o">
                 <div style="font-size: 12px; line-height: 1.2;">
+                    <t t-set="queue" t-value="env.context.get('gate_ticket_printer')"/>
+                    <t t-set="printer_rec" t-value="env['gate.print.printer'].sudo().search([('cups_queue', '=', queue)], limit=1)"/>
+                    <t t-set="meta" t-value="o._gate_get_ticket_meta(printer_rec) if printer_rec else {}"/>
+
                     <div>
-                        <strong>ORDER:</strong>
-                        <span t-esc="o.name"/>
+                        <strong>ORDER TYPE:</strong>
+                        <span t-esc="meta.get('order_type', '')"/>
                     </div>
                     <div>
-                        <strong>TIME:</strong>
-                        <span t-esc="o.date_order.strftime('%Y-%m-%d %H:%M:%S') if o.date_order else ''"/>
-
+                        <strong>POS:</strong>
+                        <span t-esc="meta.get('pos_name', '')"/>
                     </div>
-
-                    <t t-if="o.session_id">
-					  <div>
-						<strong>SESSION:</strong>
-						<span t-esc="o.session_id.name"/>
-					  </div>
-					</t>
-
+                    <div>
+                        <strong>ORDER NO:</strong>
+                        <span t-esc="meta.get('order_number', '')"/>
+                    </div>
+                    <div>
+                        <strong>TIME (CAIRO):</strong>
+                        <span t-esc="meta.get('order_time', '')"/>
+                    </div>
+                    <t t-if="meta.get('general_note')">
+                        <div>
+                            <strong>NOTES:</strong>
+                            <span t-esc="meta.get('general_note')"/>
+                        </div>
+                    </t>
 
                     <hr style="margin: 8px 0;"/>
 
-                    <t t-set="queue" t-value="env.context.get('gate_ticket_printer')"/>
-
                     <t t-foreach="o._gate_get_ticket_lines_for_queue(queue)" t-as="l">
-
                         <div style="margin-bottom: 4px;">
                             <span t-esc="int(l['qty'])"/> x
                             <strong t-esc="l['name']"/>
@@ -42,7 +48,7 @@
 
                     <div>
                         <strong>QUEUE:</strong>
-                        <span t-esc="queue"/>
+                        <span t-esc="meta.get('printer_name', queue)"/>
                     </div>
                 </div>
             </t>

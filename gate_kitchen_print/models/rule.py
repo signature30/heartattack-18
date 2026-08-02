@@ -1,5 +1,6 @@
 from odoo import models, fields
 
+
 class GatePrintRule(models.Model):
     _name = "gate.print.rule"
     _description = "Gate Print Routing Rule"
@@ -17,7 +18,28 @@ class GatePrintRule(models.Model):
 
     # Matchers
     product_id = fields.Many2one("product.product", string="Product (Override)")
-    pos_categ_id = fields.Many2one("pos.category", string="POS Category")
+    # legacy single-category matcher kept for backward compatibility
+    pos_categ_id = fields.Many2one("pos.category", string="POS Category (Legacy)")
+    pos_categ_ids = fields.Many2many(
+        "pos.category",
+        "gate_print_rule_pos_category_rel",
+        "rule_id",
+        "categ_id",
+        string="POS Categories",
+        help="Leave empty to match any POS category. Includes parent category matching.",
+    )
+    pos_config_ids = fields.Many2many(
+        "pos.config",
+        "gate_print_rule_pos_config_rel",
+        "rule_id",
+        "config_id",
+        string="POSes",
+        help="Leave empty to apply this rule to all POS configurations in the company.",
+    )
 
     # Target
-    printer_id = fields.Many2one("gate.print.printer", required=True)
+    printer_id = fields.Many2one(
+        "gate.print.printer",
+        required=True,
+        domain=[("printer_type", "=", "kitchen")],
+    )

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_customer_area_form" model="ir.ui.view">
+        <field name="name">customer.area.form</field>
+        <field name="model">customer.area</field>
+        <field name="arch" type="xml">
+            <form string="Customer Area">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="pos_config_id"/>
+                        <field name="pickup_pos_config_id"/>
+                        <field name="product_id"/>
+                        <field name="account_id"/>
+                        <field name="delivery_fees" force_save="1"/>
+                        <field name="delivery_amount" force_save="1"/>
+                        <field name="restaurant_amount"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_customer_area_list" model="ir.ui.view">
+        <field name="name">customer.area.list</field>
+        <field name="model">customer.area</field>
+        <field name="arch" type="xml">
+            <list string="Customer Areas">
+                <field name="name"/>
+                <field name="pos_config_id"/>
+                <field name="pickup_pos_config_id"/>
+                <field name="delivery_fees"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_customer_area_search" model="ir.ui.view">
+        <field name="name">customer.area.search</field>
+        <field name="model">customer.area</field>
+        <field name="arch" type="xml">
+            <search string="Search Customer Area">
+                <field name="name"/>
+                <field name="pos_config_id"/>
+                <field name="pickup_pos_config_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_customer_area" model="ir.actions.act_window">
+        <field name="name">Customer Areas</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">customer.area</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_customer_area_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first customer area
+            </p>
+            <p>
+                Define service areas and assign Point of Sales to them
+            </p>
+        </field>
+    </record>
+</odoo>

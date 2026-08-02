@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_customer_call_center_form" model="ir.ui.view">
+        <field name="name">customer.call.center.form</field>
+        <field name="model">customer.call.center</field>
+        <field name="arch" type="xml">
+            <form string="Customer Call Center">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="customer_name"/>
+                            <field name="mobile"/>
+                            <field name="mobile2"/>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                            <field name="area_id" options="{'no_create': True}"/>
+                            <field name="area2_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="address"/>
+                            <field name="address2"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" placeholder="Add any notes about this customer..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_customer_call_center_list" model="ir.ui.view">
+        <field name="name">customer.call.center.list</field>
+        <field name="model">customer.call.center</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" string="Customer Call Centers">
+                <field name="customer_name"/>
+                <field name="mobile"/>
+                <field name="mobile2"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="address"/>
+                <field name="address2"/>
+                <field name="area_id"/>
+                <field name="area2_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_customer_call_center_search" model="ir.ui.view">
+        <field name="name">customer.call.center.search</field>
+        <field name="model">customer.call.center</field>
+        <field name="arch" type="xml">
+            <search string="Search Customer Call Center">
+                <field name="customer_name"/>
+                <field name="mobile"/>
+                <field name="mobile2"/>
+                <field name="area_id"/>
+                <field name="area2_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Area" name="group_by_area" context="{'group_by': 'area_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_customer_call_center" model="ir.actions.act_window">
+        <field name="name">Customer Call Centers</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">customer.call.center</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_customer_call_center_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first customer call center record
+            </p>
+            <p>
+                Manage customer information for call center operations
+            </p>
+        </field>
+    </record>
+</odoo>

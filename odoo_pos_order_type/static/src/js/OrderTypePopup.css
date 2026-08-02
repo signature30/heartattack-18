@@ -11,7 +11,11 @@
     border: 1px solid #ddd;
     padding: 8px;
 }
-.o_ordertype_selected_x,.o_ordertype_selected{
+.o_ordertype_selected{
     background: #61adb8;
+    color:white;
+}
+.o_ordertype_selected_x{
+    background: #7093f4;
     color:white;
 }

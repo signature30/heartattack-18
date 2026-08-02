@@ -25,13 +25,14 @@ class StockPicking(models.Model):
         return res
 
     def _action_done(self):
+        sale_business_date = None
         if self.sale_id and "is_delivery_set_to_done" in self.sale_id.warehouse_id._fields \
                 and self.sale_id.warehouse_id.is_delivery_set_to_done:
-            self.scheduled_date = self.sale_id.business_date
+            sale_business_date = getattr(self.sale_id, 'business_date', None) or self.scheduled_date
+            self.scheduled_date = sale_business_date
         res = super()._action_done()
-        if self.sale_id and "is_delivery_set_to_done" in self.sale_id.warehouse_id._fields \
-                and self.sale_id.warehouse_id.is_delivery_set_to_done:
-            self.write({'date_done': self.sale_id.business_date, 'priority': '0'})
+        if sale_business_date:
+            self.write({'date_done': sale_business_date, 'priority': '0'})
         else:
             self.write({'date_done': self.scheduled_date, 'priority': '0'})
         return res

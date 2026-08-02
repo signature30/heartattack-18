@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="signature_call_center.CancelReasonPopup">
+        <Dialog title="props.title || 'Cancel Order'">
+            <div class="p-2">
+                <p class="mb-3">
+                    Cancel order <strong t-esc="props.orderName"/>?
+                </p>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Cancel Reason <span class="text-danger">*</span>
+                    </label>
+                    <textarea class="form-control"
+                              rows="3"
+                              placeholder="Enter cancel reason..."
+                              t-model="state.reason"/>
+                    <t t-if="!state.reason.trim()">
+                        <small class="text-danger">Cancel reason is required.</small>
+                    </t>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="cancel">
+                    <i class="fa fa-times me-1"/>Back
+                </button>
+                <button class="btn btn-danger"
+                        t-att-disabled="!state.reason.trim()"
+                        t-on-click="confirm">
+                    <i class="fa fa-ban me-1"/>Confirm Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

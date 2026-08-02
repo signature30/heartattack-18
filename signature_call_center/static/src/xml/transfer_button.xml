@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="signature_call_center.TransferButton">
+        <button t-if="isVisible"
+                class="btn btn-light"
+                t-on-click="onClick">
+            <i class="fa fa-exchange" /> Transfer
+        </button>
+    </t>
+</templates>

@@ -58,7 +58,7 @@ class PosSession(models.Model):
 
     @api.model
     def cancel_transferred_order(self, transferred_order_id, session_id, cancel_reason=None):
-        result = super().cancel_transferred_order(transferred_order_id, session_id)
+        result = super().cancel_transferred_order(transferred_order_id, session_id,cancel_reason)
         if not result or not result.get("success"):
             return result
         transferred = self.env["pos.transferred.order"].browse(transferred_order_id)

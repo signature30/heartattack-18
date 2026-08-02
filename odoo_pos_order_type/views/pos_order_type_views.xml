@@ -6,7 +6,8 @@
        <field name="model">pos.order.type</field>
         <field name="arch" type="xml">
             <list string="Order Type" editable="bottom">
-                <field name="name" />
+                <field name="name"/>
+                <field name="type"/>
             </list>
         </field>
     </record>

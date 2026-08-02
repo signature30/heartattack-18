@@ -1,0 +1,255 @@
+.customer-call-center-popup {
+    padding: 10px;
+}
+
+.customer-call-center-popup .search-container input {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.customer-call-center-popup .customer-list,
+.received-orders-popup .order-list {
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.customer-call-center-popup table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.customer-call-center-popup th,
+.customer-call-center-popup td {
+    white-space: normal;
+    word-break: break-word;
+    padding: 4px 6px;
+    font-size: 13px;
+}
+
+.customer-call-center-popup table,
+.received-orders-popup table {
+    margin-bottom: 0;
+}
+
+.customer-call-center-popup tbody tr:hover,
+.received-orders-popup tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.customer-call-center-popup tbody tr.table-primary,
+.received-orders-popup tbody tr.table-primary {
+    background-color: #cfe2ff !important;
+}
+
+/* Button-style toggle options for mobile/address/area selection */
+.btn-toggle-option {
+    padding: 10px 16px;
+    border: 2px solid #dee2e6;
+    background-color: #fff;
+    color: #495057;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-toggle-option:hover {
+    border-color: #adb5bd;
+    background-color: #f8f9fa;
+}
+
+.btn-toggle-option.active {
+    border-color: #007bff;
+    background-color: #007bff;
+    color: #fff;
+    font-weight: 500;
+}
+
+.btn-toggle-option.active:hover {
+    border-color: #0056b3;
+    background-color: #0056b3;
+}
+
+.btn-toggle-option i {
+    opacity: 0.7;
+}
+
+.btn-toggle-option.active i {
+    opacity: 1;
+}
+
+/* Compact and styled order note textarea */
+.order-note-textarea {
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 8px 12px;
+    transition: border-color 0.2s ease;
+    resize: vertical;
+    min-height: 50px;
+}
+
+.order-note-textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+}
+
+.order-note-textarea::placeholder {
+    color: #adb5bd;
+    font-style: italic;
+}
+
+/* Track Orders - Driver Information Card */
+.track-orders-screen .card.border-success {
+    border-width: 2px;
+    background-color: #f8fff9;
+}
+
+.track-orders-screen .card.border-success .card-title {
+    color: #28a745;
+}
+
+.track-orders-screen .card.border-success .fw-bold {
+    color: #155724;
+}
+
+/* Compact button styling for all call center buttons */
+.pos .control-buttons .btn {
+    padding: 6px 12px;
+    line-height: 1.3;
+    font-size: 14px;
+}
+
+.pos .control-buttons .btn.btn-lg {
+    padding: 8px 14px;
+    font-size: 15px;
+}
+
+.pos .control-buttons .btn.btn-secondary.transfer {
+    background-color: #17a2b8;
+    color: white;
+    border-color: #17a2b8;
+}
+
+.pos .control-buttons .btn.btn-secondary.transfer:hover {
+    background-color: #138496;
+    border-color: #117a8b;
+}
+
+.pos .control-buttons .btn.btn-info.received-orders {
+    background-color: #6c757d;
+    color: white;
+    border-color: #6c757d;
+}
+
+.pos .control-buttons .btn.btn-info.received-orders:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* Select Customer Button */
+.pos .control-buttons .btn.select-customer-btn {
+    font-weight: 500;
+    min-height: 40px;
+    padding: 6px 12px;
+    white-space: normal;
+    height: auto;
+}
+
+.pos .control-buttons .btn.select-customer-btn.btn-success {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.pos .control-buttons .btn.select-customer-btn.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.pos .control-buttons .btn.select-customer-btn.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    min-height: 75px;
+}
+
+.pos .control-buttons .btn.select-customer-btn.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+}
+
+.pos .control-buttons .btn.select-customer-btn small {
+    font-size: 10px;
+    opacity: 0.95;
+    display: block;
+    line-height: 1.2;
+}
+
+.pos .control-buttons .btn.select-customer-btn small div {
+    margin-bottom: 1px;
+}
+
+/* Visual separation - Customer section grouping */
+/* Reduce spacing between delivery type and select customer buttons */
+.pos .control-buttons .delivery-order-type-btn {
+    margin-bottom: 4px;
+}
+
+/* Add visual separation after customer section */
+.pos .control-buttons .btn.select-customer-btn {
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.pos .control-buttons .btn.select-customer-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.15), transparent);
+}
+
+/* Reduce spacing between all control buttons */
+.pos .control-buttons > * {
+    margin-bottom: 4px;
+}
+
+/* Selected Customer Display */
+.selected-customer-display {
+    margin: 10px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.selected-customer-display h6 {
+    color: #0c5460;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.selected-customer-display .customer-details {
+    color: #0c5460;
+    line-height: 1.6;
+}
+
+.selected-customer-display .customer-details div {
+    margin-bottom: 4px;
+}
+
+.selected-customer-display .customer-details i {
+    width: 16px;
+    text-align: center;
+}
+
+.selected-customer-display .badge {
+    font-size: 11px;
+    padding: 4px 8px;
+}
