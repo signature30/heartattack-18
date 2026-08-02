@@ -1,0 +1,5 @@
+<odoo>
+    <record id="account.open_account_journal_dashboard_kanban" model="ir.actions.act_window">
+        <field name="domain">[('show_in_kanban','=',True)]</field>
+    </record>
+</odoo>

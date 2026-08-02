@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gate_print_printer_manager,gate.print.printer manager,model_gate_print_printer,point_of_sale.group_pos_manager,1,1,1,1
+access_gate_print_rule_manager,gate.print.rule manager,model_gate_print_rule,point_of_sale.group_pos_manager,1,1,1,1

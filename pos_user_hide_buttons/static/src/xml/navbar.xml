@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_user_hide_buttons.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[contains(text(), 'Orders')]" position="attributes">
+            <attribute name="t-if">
+                !pos.get_cashier().hide_pos_orders
+            </attribute>
+        </xpath>
+    </t>
+
+</templates>

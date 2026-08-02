@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="group_hide_pos_closing_details" model="res.groups">
+            <field name="name">Hide POS Closing Details</field>
+        </record>
+
+    </data>
+</odoo>

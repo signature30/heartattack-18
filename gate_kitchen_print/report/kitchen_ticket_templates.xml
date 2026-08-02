@@ -1,0 +1,51 @@
+<odoo>
+    <template id="kitchen_ticket">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div style="font-size: 12px; line-height: 1.2;">
+                    <div>
+                        <strong>ORDER:</strong>
+                        <span t-esc="o.name"/>
+                    </div>
+                    <div>
+                        <strong>TIME:</strong>
+                        <span t-esc="o.date_order.strftime('%Y-%m-%d %H:%M:%S') if o.date_order else ''"/>
+
+                    </div>
+
+                    <t t-if="o.session_id">
+					  <div>
+						<strong>SESSION:</strong>
+						<span t-esc="o.session_id.name"/>
+					  </div>
+					</t>
+
+
+                    <hr style="margin: 8px 0;"/>
+
+                    <t t-set="queue" t-value="env.context.get('gate_ticket_printer')"/>
+
+                    <t t-foreach="o._gate_get_ticket_lines_for_queue(queue)" t-as="l">
+
+                        <div style="margin-bottom: 4px;">
+                            <span t-esc="int(l['qty'])"/> x
+                            <strong t-esc="l['name']"/>
+                        </div>
+                        <t t-if="l.get('note')">
+                            <div style="margin-left: 12px; margin-bottom: 6px;">
+                                - <span t-esc="l['note']"/>
+                            </div>
+                        </t>
+                    </t>
+
+                    <hr style="margin: 8px 0;"/>
+
+                    <div>
+                        <strong>QUEUE:</strong>
+                        <span t-esc="queue"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

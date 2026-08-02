@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend POS Configuration Settings View -->
+    <record id="res_config_settings_view_form_inherit_pos_password" model="ir.ui.view">
+        <field name="name">res.config.settings.form.pos.password</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="restaurant_section" position="after">
+                <block title="Password Protection" id="pos_password_protection">
+
+
+                    <!-- SECTION: Pricing & Discounts -->
+                    <div class="col-12 ">
+                        <hr class="mb-3"/>
+                        <h3 class="mt-3">
+                            <i class="fa fa-tags text-primary me-2"/>
+                            Pricing &amp; Discounts
+                        </h3>
+                        <hr class="mb-3"/>
+                    </div>
+
+                    <!-- Price Lock -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="pos_lock_price_setting">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_lock_price"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_lock_price">
+                                <strong>Lock Price Changes</strong>
+                            </label>
+                            <div class="text-muted">
+                                <i class="fa fa-info-circle me-1"/>
+                                Cashier must enter password to modify product prices in POS
+                            </div>
+                            <div class="content-group mt16" invisible="not pos_lock_price">
+                                <field name="pos_lock_price_password"
+                                       password="True"
+                                       placeholder="Enter password..."
+                                       class="o_light_label"
+                                       required="pos_lock_price"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Line Discount Lock -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="pos_lock_line_discount_setting">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_lock_line_discount"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_lock_line_discount">
+                                <strong>Lock Line Discounts</strong>
+                            </label>
+                            <div class="text-muted">
+                                <i class="fa fa-info-circle me-1"/>
+                                Require password to apply discounts on individual order lines
+                            </div>
+                            <div class="content-group mt16" invisible="not pos_lock_line_discount">
+                                <field name="pos_lock_line_discount_password"
+                                       password="True"
+                                       placeholder="Enter password..."
+                                       class="o_light_label"
+                                       required="pos_lock_line_discount"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Global Discount Lock -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="pos_lock_global_discount_setting">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_lock_global_discount"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_lock_global_discount">
+                                <strong>Lock Global Discounts</strong>
+                            </label>
+                            <div class="text-muted">
+                                <i class="fa fa-info-circle me-1"/>
+                                Require password to apply discount on entire order
+                                <span class="badge bg-warning text-dark ms-1">Requires pos_discount module</span>
+                            </div>
+                            <div class="content-group mt16" invisible="not pos_lock_global_discount">
+                                <field name="pos_lock_global_discount_password"
+                                       password="True"
+                                       placeholder="Enter password..."
+                                       class="o_light_label"
+                                       required="pos_lock_global_discount"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Change Sign Lock -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="pos_lock_change_sign_setting">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_lock_change_sign"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_lock_change_sign">
+                                <strong>Lock Sign Changes (+/-)</strong>
+                            </label>
+                            <div class="text-muted">
+                                <i class="fa fa-info-circle me-1"/>
+                                Require password to toggle between positive/negative quantities
+                            </div>
+                            <div class="content-group mt16" invisible="not pos_lock_change_sign">
+                                <field name="pos_lock_change_sign_password"
+                                       password="True"
+                                       placeholder="Enter password..."
+                                       class="o_light_label"
+                                       required="pos_lock_change_sign"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION: Order Management -->
+                    <div class="col-12">
+                        <hr class="mb-3"/>
+                        <h3 class="mt-4">
+                            <i class="fa fa-shopping-cart text-success me-2"/>
+                            Order Management
+                        </h3>
+                        <hr class="mb-3"/>
+                    </div>
+
+                    <!-- Delete Order Lock -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="pos_lock_delete_order_setting">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_lock_delete_order"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_lock_delete_order">
+                                <strong>Lock Order Deletion</strong>
+                            </label>
+                            <div class="text-muted">
+                                <i class="fa fa-info-circle me-1"/>
+                                Require password to delete orders from the POS
+                            </div>
+                            <div class="content-group mt16" invisible="not pos_lock_delete_order">
+                                <field name="pos_lock_delete_order_password"
+                                       password="True"
+                                       placeholder="Enter password..."
+                                       class="o_light_label"
+                                       required="pos_lock_delete_order"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Refund Lock -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="pos_lock_refund_setting">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_lock_refund"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_lock_refund">
+                                <strong>Lock Refunds</strong>
+                            </label>
+                            <div class="text-muted">
+                                <i class="fa fa-info-circle me-1"/>
+                                Require password to process customer refunds
+                            </div>
+                            <div class="content-group mt16" invisible="not pos_lock_refund">
+                                <field name="pos_lock_refund_password"
+                                       password="True"
+                                       placeholder="Enter password..."
+                                       class="o_light_label"
+                                       required="pos_lock_refund"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION: Cash & Session Management -->
+                    <div class="col-12">
+                        <hr class="mb-3"/>
+                        <h3 class="mt-4">
+                            <i class="fa fa-money text-warning me-2"/>
+                            Cash &amp; Session Management
+                        </h3>
+                        <hr class="mb-3"/>
+                    </div>
+
+                    <!-- Cash In/Out Lock -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="pos_lock_cashin_out_setting">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_lock_cashin_out"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_lock_cashin_out">
+                                <strong>Lock Cash In/Out</strong>
+                            </label>
+                            <div class="text-muted">
+                                <i class="fa fa-info-circle me-1"/>
+                                Require password for putting cash in or taking cash out of register
+                            </div>
+                            <div class="content-group mt16" invisible="not pos_lock_cashin_out">
+                                <field name="pos_lock_cashin_out_password"
+                                       password="True"
+                                       placeholder="Enter password..."
+                                       class="o_light_label"
+                                       required="pos_lock_cashin_out"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Close Session Lock -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="pos_lock_close_session_setting">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_lock_close_session"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_lock_close_session">
+                                <strong>Lock Session Closing</strong>
+                            </label>
+                            <div class="text-muted">
+                                <i class="fa fa-info-circle me-1"/>
+                                Require password to close POS sessions
+                            </div>
+                            <div class="content-group mt16" invisible="not pos_lock_close_session">
+                                <field name="pos_lock_close_session_password"
+                                       password="True"
+                                       placeholder="Enter password..."
+                                       class="o_light_label"
+                                       required="pos_lock_close_session"/>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

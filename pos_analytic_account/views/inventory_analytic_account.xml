@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <record id="inventory_analytic_account_view_search" model="ir.ui.view">
+        <field name="name">inventory.analytic.account.view.search</field>
+        <field name="model">inventory.analytic.account</field>
+        <field name="arch" type="xml">
+            <search string="Search Description">
+                <field name="location_id"/>
+                <field name="account_id"/>
+                <field name="scrap_analytic_account_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- model.name tree view -->
+    <record id="inventory_analytic_account_view_tree" model="ir.ui.view">
+        <field name="name">inventory.analytic.account.view.tree</field>
+        <field name="model">inventory.analytic.account</field>
+        <field name="arch" type="xml">
+            <list edit="1" create="1">
+                <field name="location_id"/>
+                <field name="account_id"/>
+                <field name="scrap_analytic_account_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- model.name form view -->
+    <record id="inventory_analytic_account_view_form" model="ir.ui.view">
+        <field name="name">inventory.analytic.account.view.form</field>
+        <field name="model">inventory.analytic.account</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="location_id" options="{'no_create': True}"/>
+                            <field name="account_id" options="{'no_create': True}"/>
+                            <field name="scrap_analytic_account_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="inventory_analytic_account_action" model="ir.actions.act_window">
+        <field name="name">Inventory Analytic Account</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">inventory.analytic.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

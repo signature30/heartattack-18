@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sale_barcode_scanner.BarcodeScannerInput" t-inherit="web.CharField" t-inherit-mode="primary">
+        <xpath expr="//input" position="replace">
+            <div class="d-flex flex-column">
+                <button type="button"
+                        t-attf-class="btn #{state.isScanning ? 'btn-danger' : 'btn-secondary'}"
+                        t-on-click="toggleScanner"
+                        title="Toggle Camera Scanner">
+                    <i t-attf-class="fa #{state.isScanning ? 'fa-stop' : 'fa-camera'}"/>
+                </button>
+                <t t-if="state.isScanning">
+                    <div class="mt-2 bg-black rounded overflow-hidden position-relative"
+                        style="aspect-ratio: 16/9; min-width: 240px;">
+                        <t t-if="state.useNative">
+                            <video t-ref="video"
+                                autoplay="autoplay"
+                                playsinline="playsinline"
+                                muted="muted"
+                                style="width:100%;height:100%;object-fit:cover;display:block;"/>
+                        </t>
+                        <t t-else="">
+                            <div id="odoo_reader" style="width:100%;height:100%;"/>
+                        </t>
+                        <div class="position-absolute top-0 end-0 p-2" style="z-index:10;">
+                            <button class="btn btn-sm btn-dark opacity-75" t-on-click="stopScanner">
+                                <i class="fa fa-times text-white"/>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="sale_barcode_scanner.DeleteAllLinesButton">
+        <div t-if="hasLines" class="text-start mb-1">
+            <button type="button" class="btn btn-sm btn-danger" t-on-click="deleteAll">
+                Delete All
+            </button>
+        </div>
+    </t>
+</templates>

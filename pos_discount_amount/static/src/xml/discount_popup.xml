@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_discount_amount.GlobalDiscountDialog" owl="1">
+        <Dialog title="props.title" contentClass="'popup-large'">
+            <div class="discount-buttons-container py-4">
+                <div class="discount-type-card"
+                    t-on-click="onClickPercentage">
+                    <i class="fa fa-percent fa-3x mb-2"/>
+                    <div class="fw-bold">Percentage</div>
+                </div>
+                <div class="discount-type-card"
+                    t-on-click="onClickAmount">
+                    <i class="fa fa-money fa-3x mb-2"/>
+                    <div class="fw-bold">Amount</div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

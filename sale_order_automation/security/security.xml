@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="group_show_invoices_smart_button_in_so" model="res.groups">
+            <field name="name">Show Invoices Smart Button In So</field>
+        </record>
+
+    </data>
+</odoo>

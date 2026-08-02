@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="stock_inventory_export_form" model="ir.ui.view">
+        <field name="name">stock.inventory.export.form</field>
+        <field name="model">stock.inventory.export</field>
+        <field name="arch" type="xml">
+            <form string="Adjustment Export">
+                <group>
+                    <p>
+                        Here is the Excel Report:
+                        <field name="excel_file" filename="file_name" readonly="1"/>
+                    </p>
+                </group>
+                <footer>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

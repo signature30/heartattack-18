@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_consignment" model="ir.ui.view">
+        <field name="name">res.config.form.inherit.consignment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="main_currency_setting_container" position="before">
+                <block title="Consigment Settings" name="consignment_setting_container">
+                    <setting id="consignment" string="Consignment Journal" company_dependent="1" help="Choose the journal for consignment entries">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <field name="consignment_journal_id" options="{'no_create_edit': True, 'no_open': True}"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_category_view_form_inherit_consignment" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.consignment</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="account.view_category_property_form"/>
+        <field name="arch" type="xml">
+            <group name="account_property" position="before">
+                <group col="4">
+                    <field name="partner_id" string="Consignment Vendor" domain="[('is_consignment', '=', True)]" options="{'no_create_edit': True}"/>
+                </group>
+            </group>        
+        </field>
+    </record>
+</odoo>

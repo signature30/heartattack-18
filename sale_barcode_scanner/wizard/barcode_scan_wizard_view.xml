@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_barcode_scan_wizard_form" model="ir.ui.view">
+        <field name="name">sale.barcode.scan.wizard.form</field>
+        <field name="model">sale.barcode.scan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Barcode Scanner">
+                <field name="sale_order_id" invisible="1"/>
+                <field name="available_lot_ids" invisible="1"/>
+                <widget name="delete_all_lines_button" field_name="line_ids"/>
+
+                <!-- Manual lot selection -->
+                <group>
+                    <field name="lot_ids" widget="many2many_tags"
+                        string="Serial Numbers"
+                        domain="[('id', 'in', available_lot_ids)]"
+                        options="{'no_create': True}"/>
+                </group>
+                <div class="d-flex gap-2 mb-3">
+                    <button string="Add" name="action_add_lots" type="object"
+                        icon="fa-plus" class="btn btn-primary"
+                        help="Add selected serial numbers as lines"/>
+                    <field name="scan_field" widget="barcode_scanner_input"
+                        nolabel="1" class="flex-grow-0"/>
+                </div>
+
+                <!-- File import -->
+                <group string="Import from File">
+                    <field name="import_file" widget="binary"
+                        filename="import_filename"
+                        string="Upload Sheet (.xlsx / .csv)"/>
+                    <field name="import_filename" invisible="1"/>
+                    <button string="Import" name="action_import_serials" type="object"
+                        icon="fa-upload" class="btn btn-secondary"
+                        help="Read one serial per row and add available ones"
+                        invisible="not import_file"/>
+                </group>
+                <field name="import_summary" readonly="1"
+                    invisible="not import_summary"
+                    nolabel="1"
+                    style="white-space: pre-wrap; font-family: monospace;"/>
+
+                <!-- Scanned lines -->
+                <field name="line_ids" create="false" no_open="1">
+                    <list>
+                        <field name="serial_number" readonly="0"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="qty" readonly="1"/>
+                        <control>
+                            <create invisible="1"/>
+                        </control>
+                    </list>
+                </field>
+
+                <footer>
+                    <button string="Confirm" type="object" name="action_submit" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

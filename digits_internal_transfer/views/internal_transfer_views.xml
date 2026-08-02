@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_account_internal_transfer_tree" model="ir.ui.view">
+            <field name="name">account.internal.transfer.tree</field>
+            <field name="model">account.internal.transfer</field>
+            <field name="arch" type="xml">
+                <list decoration-info="state == 'draft'" decoration-muted="state == 'cancelled'">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="journal_id"/>
+                    <field name="destination_journal_id"/>
+                    <field name="amount"/>
+                    <field name="currency_id" groups="base.group_multi_currency"/>
+                    <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'" decoration-danger="state == 'cancelled'"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_account_internal_transfer_form" model="ir.ui.view">
+            <field name="name">account.internal.transfer.form</field>
+            <field name="model">account.internal.transfer</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="internal_transfer_steps" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="inbound_is_reconciled" invisible="1"/>
+                        <field name="outbound_is_reconciled" invisible="1"/>
+                        <field name="skip_balance_check" invisible="1"/>
+                        <button name="action_post" string="Post Transfer" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+<!--                        <button name="post_inbound_payment" string="Post Inbound Payment" type="object"-->
+<!--                                class="oe_highlight"-->
+<!--                                invisible="state != 'posted' or internal_transfer_steps != 'two' or inbound_is_reconciled == True"/>-->
+                        <button name="action_cancel" string="Cancel" type="object" invisible="state != 'draft'"/>
+                        <button name="action_draft" string="Reset to Draft" type="object" invisible="state not in ['posted', 'cancelled']"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <div class="alert alert-error text-center" role="alert" invisible="state != 'posted' or internal_transfer_steps != 'two' or outbound_is_reconciled == True" style="margin-bottom:0px; background-color:#f8b9b9;">
+                        Waiting reconcile from Send payment account
+                    </div>
+                    <div class="alert alert-error text-center" role="alert" invisible="state != 'posted' or internal_transfer_steps != 'two' or inbound_is_reconciled == True" style="margin-bottom:0px; background-color:#f8b9b9;">
+                        Waiting reconcile from receive payment account
+                    </div>
+                    <div class="alert alert-warning text-center" role="alert" invisible="not skip_balance_check" style="margin-bottom:0px;">
+                        <strong>Warning:</strong> Balance check is disabled. Transfers may exceed available balance.
+                    </div>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="action_view_statement_lines" icon="fa-money">
+                                <field string="Statement Lines" name="statement_line_count" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date"  readonly="state != 'draft'"/>
+                                <field name="journal_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                                <field name="destination_journal_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            </group>
+                            <group>
+                                <field name="amount" readonly="state != 'draft'"/>
+                                <field name="currency_id" options="{'no_create': True}" groups="base.group_multi_currency" readonly="state != 'draft'"/>
+                                <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Notes" name="note">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                                        <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_account_internal_transfer_search" model="ir.ui.view">
+            <field name="name">account.internal.transfer.search</field>
+            <field name="model">account.internal.transfer</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="journal_id"/>
+                    <field name="destination_journal_id"/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Posted" name="posted" domain="[('state', '=', 'posted')]"/>
+                    <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Status" name="status" context="{'group_by': 'state'}"/>
+                        <filter string="From Journal" name="journal" context="{'group_by': 'journal_id'}"/>
+                        <filter string="To Journal" name="dest_journal" context="{'group_by': 'destination_journal_id'}"/>
+                        <filter string="Date" name="date" context="{'group_by': 'date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_account_internal_transfer" model="ir.actions.act_window">
+            <field name="name">Internal Transfers</field>
+            <field name="path">internal_transfer</field>
+            <field name="res_model">account.internal.transfer</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_account_internal_transfer_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first internal transfer
+                </p>
+                <p>
+                    Internal transfers allow you to transfer money between your journals.
+                </p>
+            </field>
+        </record>
+
+            <menuitem id="menu_action_account_internal_transfer" name="Internal Transfers" action="action_account_internal_transfer"
+                     parent="account.menu_finance_entries" sequence="15"/>
+
+
+    </data>
+</odoo>

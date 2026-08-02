@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_stock_adjustment_form_inherit" model="ir.ui.view">
+        <field name="name">stock.adjustment.form.inherit</field>
+        <field name="model">stock.inventory</field>
+        <field name="inherit_id" ref="stock_adjustment.view_inventory_form"/>
+        <field name="arch" type="xml">
+            <field name="accounting_date" position="attributes">
+                <attribute name="required">1</attribute>
+            </field>
+            <field name="accounting_date" position="before">
+                <field name="business_date" required="1" readonly="state == 'done'"/>
+            </field>
+        </field>
+    </record>
+    
+</odoo>

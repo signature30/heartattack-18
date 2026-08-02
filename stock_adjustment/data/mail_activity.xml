@@ -1,0 +1,16 @@
+<odoo>
+    <record id="adjustment_approval_activity_type" model="mail.activity.type">
+        <field name="name">Adjustment Approval</field>
+        <field name="icon">fa-envelope</field>
+        <field name="sequence">1</field>
+        <field name="res_model">stock.inventory</field>
+    </record>
+
+    <record id="adjustment_validation_activity_type" model="mail.activity.type">
+        <field name="name">Adjustment validation</field>
+        <field name="icon">fa-envelope</field>
+        <field name="sequence">2</field>
+        <field name="res_model">stock.inventory</field>
+    </record>
+
+</odoo>

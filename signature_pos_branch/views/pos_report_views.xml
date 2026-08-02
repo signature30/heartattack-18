@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit POS Orders Analysis Pivot View to add Branch -->
+    <record id="view_report_pos_order_pivot_branch" model="ir.ui.view">
+        <field name="name">report.pos.order.pivot.branch</field>
+        <field name="model">report.pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_report_pos_order_pivot"/>
+        <field name="arch" type="xml">
+            <xpath expr="//pivot" position="inside">
+                <field name="branch_id" type="row"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit POS Orders Analysis Graph View to add Branch -->
+    <record id="view_report_pos_order_graph_branch" model="ir.ui.view">
+        <field name="name">report.pos.order.graph.branch</field>
+        <field name="model">report.pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_report_pos_order_graph"/>
+        <field name="arch" type="xml">
+            <xpath expr="//graph" position="inside">
+                <field name="branch_id" type="row"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit POS Orders Analysis Search View to add Branch filter -->
+    <record id="view_report_pos_order_search_branch" model="ir.ui.view">
+        <field name="name">report.pos.order.search.branch</field>
+        <field name="model">report.pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_report_pos_order_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='config_id']" position="after">
+                <field name="branch_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='pos']" position="after">
+                <filter string="Branch" name="group_by_branch" context="{'group_by': 'branch_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

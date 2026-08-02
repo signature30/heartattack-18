@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Transfer Management - Documentation</title>
+    <style>
+        body {
+            font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #714B67;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        .logo {
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #714B67;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #714B67;
+            font-size: 24px;
+            margin-top: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #714B67;
+            font-size: 20px;
+            margin-top: 25px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        .screenshot {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+        .note {
+            background-color: #f8f9fa;
+            border-left: 4px solid #714B67;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #714B67;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+        @media print {
+            .header {
+                position: running(header);
+            }
+            .footer {
+                position: running(footer);
+            }
+            @page {
+                margin: 2cm;
+                @top-center {
+                    content: element(header);
+                }
+                @bottom-center {
+                    content: element(footer);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="/home/azmy/odoo/odoo18/digits/digits_tools/digits_internal_transfer/static/description/digits_logo.png" alt="DIGITS Logo" class="logo">
+        <h1>Internal Transfer Management</h1>
+        <p>Version 18.0.1.4</p>
+        <p>A comprehensive documentation for the Internal Transfer Management module for Odoo 18</p>
+    </div>
+
+    <h2>Table of Contents</h2>
+    <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#features">Key Features</a></li>
+        <li><a href="#configuration">Configuration</a></li>
+        <li><a href="#usage">Usage Guide</a></li>
+        <li><a href="#technical">Technical Information</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#support">Support</a></li>
+    </ol>
+
+    <h2 id="overview">1. Overview</h2>
+    <p>
+        The Internal Transfer Management module is a comprehensive cash management solution designed for modern businesses using Odoo 18. 
+        It provides a streamlined way to manage transfers between bank and cash accounts with advanced features like multi-step approvals 
+        and automated reconciliation.
+    </p>
+    
+    <div class="screenshot-container">
+        <img src="/home/azmy/odoo/odoo18/digits/digits_tools/digits_internal_transfer/static/Screenshot/1.png" alt="Internal Transfer Dashboard" class="screenshot">
+        <p class="screenshot-caption">Internal Transfer Dashboard</p>
+    </div>
+
+    <h2 id="features">2. Key Features</h2>
+    
+    <h3>2.1 Internal Transfers</h3>
+    <ul class="feature-list">
+        <li><strong>Smart Inter-Account Transfers:</strong> Easily transfer funds between bank and cash accounts</li>
+        <li><strong>Automated Balance Validation:</strong> System checks for sufficient balance before processing transfers</li>
+        <li><strong>Real-Time Balance Checking:</strong> Verify account balances in real-time</li>
+        <li><strong>Multi-Step Approval Process:</strong> Configure one-step or two-step approval workflows</li>
+        <li><strong>Automatic Reconciliation:</strong> Automatic journal entries creation and reconciliation</li>
+        <li><strong>Transfer Tracking and History:</strong> Complete audit trail of all transfers</li>
+    </ul>
+
+    <h3>2.2 Bank Management</h3>
+    <ul class="feature-list">
+        <li><strong>Bank Account Management:</strong> Centralized management of all bank accounts</li>
+        <li><strong>Real-Time Balance Monitoring:</strong> Monitor account balances in real-time</li>
+        <li><strong>Transaction Validation:</strong> Validate transactions before processing</li>
+        <li><strong>Multi-Currency Support:</strong> Support for transactions in multiple currencies</li>
+        <li><strong>Statement Reconciliation:</strong> Easily reconcile bank statements</li>
+    </ul>
+
+    <h3>2.3 Security & Control</h3>
+    <ul class="feature-list">
+        <li><strong>Multi-Level Approvals:</strong> Configure approval workflows based on your needs</li>
+        <li><strong>Audit Trails:</strong> Complete history of all transfers and changes</li>
+        <li><strong>Access Control:</strong> Role-based access control for transfer operations</li>
+        <li><strong>Transaction Limits:</strong> Set limits for transfer amounts</li>
+        <li><strong>Validation Rules:</strong> Implement custom validation rules</li>
+    </ul>
+
+    <h2 id="configuration">3. Configuration</h2>
+    
+    <h3>3.1 Initial Setup</h3>
+    <p>Before using the Internal Transfer Management module, you need to configure the following settings:</p>
+    
+    <div class="step">
+        <span class="step-number">1</span> Go to <strong>Accounting > Configuration > Settings</strong>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Under <strong>Internal Transfer Settings</strong>, configure:
+        <ul>
+            <li><strong>Internal Transfer Steps:</strong> Choose between one-step or two-step approval process</li>
+            <li><strong>Skip Balance Check:</strong> Enable/disable balance validation before transfers</li>
+        </ul>
+    </div>
+    
+    <div class="screenshot-container">
+        <img src="/home/azmy/odoo/odoo18/digits/digits_tools/digits_internal_transfer/static/Screenshot/2.png" alt="Configuration Settings" class="screenshot">
+        <p class="screenshot-caption">Internal Transfer Configuration Settings</p>
+    </div>
+    
+    <div class="step">
+        <span class="step-number">3</span> Make sure you have configured the <strong>Internal Transfer Account</strong> in company settings
+    </div>
+
+    <div class="note">
+        <strong>Note:</strong> The Internal Transfer Account is used for intermediate accounting entries when transferring between accounts.
+    </div>
+
+    <h3>3.2 Transfer Steps Configuration</h3>
+    <p>You can configure the transfer process to be either one-step or two-step:</p>
+    
+    <table>
+        <tr>
+            <th>Setting</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>One-Step</td>
+            <td>Both outbound and inbound payments are processed simultaneously when the transfer is posted</td>
+        </tr>
+        <tr>
+            <td>Two-Step</td>
+            <td>Outbound payment is processed first, then inbound payment needs separate confirmation</td>
+        </tr>
+    </table>
+
+    <h3>3.3 Balance Check Configuration</h3>
+    <p>You can enable or disable balance checking before transfers:</p>
+    
+    <table>
+        <tr>
+            <th>Setting</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>Enabled (Default)</td>
+            <td>System checks if the source account has sufficient balance before allowing the transfer</td>
+        </tr>
+        <tr>
+            <td>Disabled</td>
+            <td>System allows transfers regardless of the source account balance (use with caution)</td>
+        </tr>
+    </table>
+
+    <h2 id="usage">4. Usage Guide</h2>
+    
+    <h3>4.1 Creating an Internal Transfer</h3>
+    
+    <div class="step">
+        <span class="step-number">1</span> Navigate to <strong>Accounting > Operations > Internal Transfers</strong>
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Click <strong>Create</strong> to create a new transfer
+    </div>
+    
+    <div class="screenshot-container">
+        <img src="/home/azmy/odoo/odoo18/digits/digits_tools/digits_internal_transfer/static/Screenshot/3.png" alt="Create Internal Transfer" class="screenshot">
+        <p class="screenshot-caption">Creating a New Internal Transfer</p>
+    </div>
+    
+    <div class="step">
+        <span class="step-number">3</span> Fill in the required information:
+        <ul>
+            <li><strong>Date:</strong> The date of the transfer</li>
+            <li><strong>From Journal:</strong> Source journal (bank or cash account)</li>
+            <li><strong>To Journal:</strong> Destination journal (bank or cash account)</li>
+            <li><strong>Amount:</strong> Transfer amount</li>
+            <li><strong>Notes:</strong> Any additional information about the transfer</li>
+        </ul>
+    </div>
+    <div class="step">
+        <span class="step-number">4</span> Click <strong>Post Transfer</strong> to process the transfer
+    </div>
+
+    <h3>4.2 Transfer Status</h3>
+    <p>Internal transfers can have the following statuses:</p>
+    
+    <table>
+        <tr>
+            <th>Status</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>Draft</td>
+            <td>Transfer is created but not processed</td>
+        </tr>
+        <tr>
+            <td>Posted</td>
+            <td>Transfer is processed and payments are created</td>
+        </tr>
+        <tr>
+            <td>Cancelled</td>
+            <td>Transfer is cancelled</td>
+        </tr>
+    </table>
+
+    <div class="screenshot-container">
+        <img src="/home/azmy/odoo/odoo18/digits/digits_tools/digits_internal_transfer/static/Screenshot/4.png" alt="Transfer Status" class="screenshot">
+        <p class="screenshot-caption">Internal Transfer in Posted Status</p>
+    </div>
+
+    <h3>4.3 Reconciliation Status</h3>
+    <p>
+        The system shows warning messages when reconciliation is pending:
+    </p>
+    <ul>
+        <li>"Waiting reconcile from Send payment account"</li>
+        <li>"Waiting reconcile from receive payment account"</li>
+    </ul>
+    
+    <div class="screenshot-container">
+        <img src="/home/azmy/odoo/odoo18/digits/digits_tools/digits_internal_transfer/static/Screenshot/5.png" alt="Reconciliation Status" class="screenshot">
+        <p class="screenshot-caption">Reconciliation Status Indicators</p>
+    </div>
+
+    <h3>4.4 Viewing Statement Lines</h3>
+    <p>
+        You can view the statement lines associated with a transfer by clicking the <strong>Statement Lines</strong> button
+        in the top-right corner of the transfer form.
+    </p>
+
+    <h2 id="technical">5. Technical Information</h2>
+    
+    <h3>5.1 Module Information</h3>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Module Name</td>
+            <td>Internal Transfer Management</td>
+        </tr>
+        <tr>
+            <td>Version</td>
+            <td>18.0.1.4</td>
+        </tr>
+        <tr>
+            <td>Category</td>
+            <td>Accounting/Payment</td>
+        </tr>
+        <tr>
+            <td>Author</td>
+            <td>Digital Integrated Transformation Solutions (DigitsCode)</td>
+        </tr>
+        <tr>
+            <td>Website</td>
+            <td>https://www.digitscode.com</td>
+        </tr>
+        <tr>
+            <td>License</td>
+            <td>OPL-1</td>
+        </tr>
+    </table>
+
+    <h3>5.2 Dependencies</h3>
+    <ul class="feature-list">
+        <li>base</li>
+        <li>account</li>
+        <li>web</li>
+        <li>mail</li>
+    </ul>
+
+    <h3>5.3 Models</h3>
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>account.internal.transfer</td>
+            <td>Main model for internal transfers</td>
+        </tr>
+        <tr>
+            <td>account.bank.statement.line</td>
+            <td>Extended to support internal transfers</td>
+        </tr>
+        <tr>
+            <td>account.journal</td>
+            <td>Extended to support internal transfers</td>
+        </tr>
+        <tr>
+            <td>res.config.settings</td>
+            <td>Extended to add internal transfer configuration options</td>
+        </tr>
+        <tr>
+            <td>res.company</td>
+            <td>Extended to store internal transfer configuration</td>
+        </tr>
+    </table>
+
+    <h2 id="troubleshooting">6. Troubleshooting</h2>
+    
+    <h3>6.1 Common Issues</h3>
+    
+    <table>
+        <tr>
+            <th>Issue</th>
+            <th>Solution</th>
+        </tr>
+        <tr>
+            <td>"Insufficient balance in source journal"</td>
+            <td>
+                <ul>
+                    <li>Check if the source journal has sufficient balance</li>
+                    <li>If needed, you can enable "Skip Balance Check" in settings</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td>"Please configure an Internal Transfer Account in company settings"</td>
+            <td>
+                <ul>
+                    <li>Go to Accounting > Configuration > Settings > Chart of Accounts</li>
+                    <li>Configure an Internal Transfer Account for the company</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td>"Please configure a default account for journal"</td>
+            <td>
+                <ul>
+                    <li>Go to Accounting > Configuration > Journals</li>
+                    <li>Edit the journal and set a default account</li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <h3>6.2 Reconciliation Issues</h3>
+    <p>
+        If you encounter issues with reconciliation:
+    </p>
+    <ul class="feature-list">
+        <li>Check if the transfer account is properly configured</li>
+        <li>Verify that both journals have proper default accounts</li>
+        <li>Check for any conflicting reconciliation rules</li>
+        <li>Try resetting the transfer to draft and posting it again</li>
+    </ul>
+
+    <h2 id="support">7. Support</h2>
+    <p>
+        For any questions or support, please contact:
+    </p>
+    <ul class="feature-list">
+        <li><strong>Email:</strong> support@digitscode.com</li>
+        <li><strong>Website:</strong> https://www.digitscode.com</li>
+    </ul>
+
+    <div class="footer">
+        <p><strong>DIGITS - Digital Integrated Transformation Solutions</strong></p>
+        <p>Email: <a href="mailto:info@digitscode.com">info@digitscode.com</a> | Website: <a href="https://www.digitscode.com">www.digitscode.com</a></p>
+        <p>&copy; 2025 DIGITS. All Rights Reserved.</p>
+    </div>
+</body>
+</html>

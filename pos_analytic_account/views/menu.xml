@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <!-- This Menu Item must have a parent and an action -->
+    <menuitem 
+        id="inventory_analytic_account_menu_act" 
+        name="Scrap Analytic Account" 
+        parent="stock.menu_warehouse_config" 
+        action="inventory_analytic_account_action"
+    />
+</odoo>

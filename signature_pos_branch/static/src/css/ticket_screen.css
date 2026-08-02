@@ -1,0 +1,21 @@
+/* Hide Receipt Number and Order Number columns in ticket screen */
+
+/* Hide Receipt Number (2nd wide column) header */
+.ticket-screen .header-row .col.wide.p-2:nth-child(2) {
+    display: none !important;
+}
+
+/* Hide Order Number (3rd wide column) header */
+.ticket-screen .header-row .col.wide.p-2:nth-child(3) {
+    display: none !important;
+}
+
+/* Hide Receipt Number (2nd wide column) data in order rows */
+.ticket-screen .order-row .col.wide.p-2:nth-child(2) {
+    display: none !important;
+}
+
+/* Hide Order Number (3rd wide column) data in order rows */
+.ticket-screen .order-row .col.wide.p-2:nth-child(3) {
+    display: none !important;
+}

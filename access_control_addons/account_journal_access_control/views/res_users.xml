@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="name">account_journal_access_control.view_users_form</field>
+        <field name="model">res.users</field>
+        <field name="mode">extension</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="after">
+                <page string="Journal Access" id="page_journal_access">
+                    <notebook id="notebook_journal_access">
+                        <page string="Journal Entries" id="page_journal_access_entries">
+                            <group id="group_account_move_full_journal_access">
+                                <field name="account_move_full_journal_access"/>
+                            </group>
+                            <field name="account_move_journal_access_line_ids">
+                                <list id="list_account_move_journal_access_line_ids" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="journal_id" options="{'no_create': True, 'no_open': True}" placeholder="All Journals" help="If left empty, this setting will be applied to all journals."/>
+                                    <field name="select"/>
+                                    <field name="post" string="Confirm"/>
+                                    <field name="entry"/>
+                                    <field name="out_invoice"/>
+                                    <field name="out_refund"/>
+                                    <field name="out_receipt"/>
+                                    <field name="in_invoice"/>
+                                    <field name="in_refund"/>
+                                    <field name="in_receipt"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payments" id="page_journal_access_payments">
+                            <group id="group_payment_full_journal_access">
+                                <field name="payment_full_journal_access"/>
+                            </group>
+                            <field name="payment_journal_access_line_ids">
+                                <list id="list_payment_journal_access_line_ids" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="journal_id" options="{'no_create': True, 'no_open': True}" placeholder="All Journals" help="If left empty, this setting will be applied to all journals."/>
+                                    <field name="select"/>
+                                    <field name="post" string="Confirm/Validate"/>
+                                    <field name="outbound"/>
+                                    <field name="inbound"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

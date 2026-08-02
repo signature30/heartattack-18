@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+
+    <t t-name="pos_hide_closing_amounts.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='() => this.cashMove()']" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+        <xpath expr="//button[@t-on-click='downloadSalesReport']" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('total-orders')]" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('payment-methods-overview')]" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+
+        <xpath expr="//hr" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+        <xpath expr="//label[contains(text(), 'Cash Count')]" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('gap-2')]//button[@t-on-click='openDetailsPopup']" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('gap-2')]//button[@t-on-click='autoFillCashCount']" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+        <xpath expr="//t[@t-if='pos.config.module_pos_hr']/div[hasclass('w-100', 'mb-3')][1]" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+        <xpath expr="//t[@t-if='pos.config.module_pos_hr']/div[hasclass('w-100', 'mb-3')][2]" position="attributes">
+            <attribute name="t-attf-class">
+               {{pos.config.hide_pos_closing_details? 'hidden': ''}}
+            </attribute>
+        </xpath>
+
+        <xpath expr="//div[@t-foreach='props.non_cash_payment_methods']//t[@t-if='_showDiff']" position="replace">
+            <t t-if="_showDiff">
+                <span><t t-esc="pm.name" /> Count</span>
+                <div class="d-flex">
+                    <div class="input-group">
+                        <div class="form-control form-control-lg input-container d-flex align-items-center bg-view">
+                            <input class="border-0 mx-2" type="text" style="min-width: 60px;"
+                                readonly="readonly"
+                                t-att-value="state.payments[pm.id].counted" />
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+
+    </t>
+
+
+
+</templates>

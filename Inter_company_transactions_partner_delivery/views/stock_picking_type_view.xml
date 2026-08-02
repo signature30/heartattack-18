@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_picking_type_form_inherit" model="ir.ui.view">
+        <field name="name">view_picking_type_form_inherit</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='locations']" position="inside">
+                <label for="partner_id" name="partner_id_label" invisible="code != 'incoming'"/>
+                <div class="o_row" name="partner_id_div" invisible="code != 'incoming'">
+                    <field name="partner_id" options="{'no_create': True}" required="1" invisible="code != 'incoming'"/>
+                </div>
+                <label for="custom_picking_type_id" name="custom_picking_type_id_label" invisible="code != 'incoming'"/>
+                <div class="o_row" name="custom_picking_type_id_div" invisible="code != 'incoming'">
+                    <field name="custom_picking_type_id" options="{'no_create': True}" invisible="code != 'incoming'"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

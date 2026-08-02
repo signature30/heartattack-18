@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit POS Order Form View to add Branch field -->
+    <record id="view_pos_order_form_branch" model="ir.ui.view">
+        <field name="name">pos.order.form.branch</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <!-- Add branch field after company_id in Other Information section -->
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="branch_id" readonly="1"/>
+                <field name="branch_tracking_number" readonly="1"
+                       invisible="not branch_id"
+                       help="Tracking number assigned from branch sequence"/>
+                <field name="daily_branch_tracking_number" readonly="1"
+                       invisible="not branch_id"
+                       help="Daily tracking number (resets at day_start)"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit POS Order List View to add Branch field -->
+    <record id="view_pos_order_tree_branch" model="ir.ui.view">
+        <field name="name">pos.order.list.branch</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <!-- Add branch field after config_id -->
+            <xpath expr="//field[@name='config_id']" position="after">
+                <field name="branch_id" optional="show"/>
+                <field name="branch_tracking_number" string="Branch #" optional="hide"/>
+                <field name="daily_branch_tracking_number" string="Daily #" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit POS Order Search View to add Branch filter -->
+    <record id="view_pos_order_filter_branch" model="ir.ui.view">
+        <field name="name">pos.order.search.branch</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+        <field name="arch" type="xml">
+            <!-- Add branch as searchable field after config_id -->
+            <xpath expr="//field[@name='config_id']" position="after">
+                <field name="branch_id"/>
+                <field name="branch_tracking_number" string="Branch Tracking #"/>
+                <field name="daily_branch_tracking_number" string="Daily Tracking #"/>
+            </xpath>
+            <!-- Add branch to Group By section after Point of Sale -->
+            <xpath expr="//filter[@name='config_id']" position="after">
+                <filter string="Branch" name="branch" domain="[]" context="{'group_by': 'branch_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

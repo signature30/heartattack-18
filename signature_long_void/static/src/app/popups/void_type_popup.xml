@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="signature_long_void.VoidTypePopup">
+        <Dialog title="props.title" footer="false" contentClass="'pb-3'" bodyClass="'d-flex flex-column gap-3'">
+            <p t-esc="props.body" class="mb-3"/>
+            <button class="btn btn-success btn-lg w-100 p-3 text-start text-white"
+                    t-on-click="() => this.selectVoidType('short')">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-undo fa-2x me-3"/>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold fs-5">Short Void</div>
+                        <small style="opacity: 0.9;">Normal refund - items returned to stock</small>
+                    </div>
+                </div>
+            </button>
+            <button class="btn btn-warning btn-lg w-100 p-3 text-start text-dark"
+                    t-on-click="() => this.selectVoidType('long')">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-trash fa-2x me-3"/>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold fs-5">Long Void</div>
+                        <small style="opacity: 0.8;">Refund + scrap items (cannot be resold)</small>
+                    </div>
+                </div>
+            </button>
+            <button class="btn btn-secondary btn-lg w-100 mt-2" t-on-click="cancel">
+                Cancel
+            </button>
+        </Dialog>
+    </t>
+</templates>

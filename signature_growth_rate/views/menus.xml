@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <menuitem id="growth_rate_menu" name="Growth Rate" web_icon="signature_growth_rate,static/description/icon.png"/>
+    <menuitem id="growth_rate_menu_act" name="Growth Rate" parent="growth_rate_menu" action="growth_rate_action" sequence="10"/>
+    <menuitem id="pull_updated_products_menu_act" name="Pull Updated Products" parent="growth_rate_menu" action="pull_updated_products_action" sequence="20"/>
+    <menuitem id="mass_edit_menu_act" name="Mass Edit" parent="growth_rate_menu" action="mass_edit_action" sequence="30"/>
+</odoo>

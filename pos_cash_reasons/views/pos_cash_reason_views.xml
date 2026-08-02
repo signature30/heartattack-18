@@ -1,0 +1,27 @@
+<odoo>
+
+    <record id="view_pos_cash_reason_tree" model="ir.ui.view">
+        <field name="name">Cash in/out Models</field>
+        <field name="model">pos.cash.model</field>
+        <field name="arch" type="xml">
+            <list string="Cash Models" editable="bottom">
+                <field name="sequence" widget="handle" />
+                <field name="name"/>
+                <field name="type"/>
+                <field name="pos_config_ids" widget="many2many_tags"/>
+                <field name="account_id" options="{'no_create':True}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pos_cash_reason_model" model="ir.actions.act_window">
+        <field name="name">Cash in/out Models</field>
+        <field name="res_model">pos.cash.model</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_pos_cash_reason_model"
+             parent="point_of_sale.menu_point_config_product"
+             action="action_pos_cash_reason_model"
+             sequence="11"/>
+</odoo>

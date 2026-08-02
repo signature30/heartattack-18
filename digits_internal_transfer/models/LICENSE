@@ -1,0 +1,13 @@
+Odoo Proprietary License v1.0
+Copyright (c) 2023 Digital Integrated Transformation Solutions (DigitsCode)
+All rights reserved.
+
+This software and associated files (the "Software") may only be used (executed, modified, executed after modifications) if you have purchased a valid license from the authors, typically via Odoo Apps, or if you have received a written agreement from the authors of the Software (see the COPYRIGHT file).
+
+The above permissions are granted on a perpetual basis, and include the rights to use, modify and distribute the Software and its derivatives, provided the above copyright notice and this permission notice appear in all copies of the Software and that the recipient agrees to the terms of the Odoo Proprietary License v1.0 (OPL-1).
+
+You may develop Odoo modules that use the Software as a library (typically by depending on it, importing it and using its resources), but without copying any source code or material from the Software. You may distribute those modules under the license of your choice, provided that this license is compatible with the terms of the Odoo Proprietary License (For example: LGPL, MIT, or proprietary licenses similar to this one).
+
+It is forbidden to publish, distribute, sublicense, or sell copies of the Software or modified copies of the Software.
+
+The Software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the Software or the use or other dealings in the Software.

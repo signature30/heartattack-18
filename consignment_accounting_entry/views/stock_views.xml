@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_picking_type_form_inherit_consignment" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.inherit.consignment</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='auto_show_reception_report']" position="after">
+                <field name="is_consignment" widget="boolean_toggle" options='{"terminology": "consignment"}'/>
+                <field name="consignment_per_line" widget="boolean_toggle" options='{"terminology": "consignment"}'/>
+            </xpath>
+        </field>
+    </record>
+    
+    <record id="view_stock_picking_form_inherit_consignment" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.consignment</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='owner_id']" position="after">
+                <field name="is_consignment" options='{"terminology": "consignment"}' invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='owner_id']" position="attributes">
+                <attribute name="required">is_consignment</attribute>
+                <attribute name="domain">[('is_consignment', '=', True)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_id']" position="after">
+                <field name="restrict_partner_id" column_invisible="parent.consignment_per_line == False" required="parent.consignment_per_line == True" domain="[('is_consignment', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

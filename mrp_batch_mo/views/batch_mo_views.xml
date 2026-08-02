@@ -1,0 +1,63 @@
+<odoo>
+
+    <record id="view_mrp_batch_mo_tree" model="ir.ui.view">
+        <field name="name">mrp.batch.mo.tree</field>
+        <field name="model">mrp.batch.mo</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="picking_type_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mrp_batch_mo_form" model="ir.ui.view">
+        <field name="name">mrp.batch.mo.form</field>
+        <field name="model">mrp.batch.mo</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate MOs" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_mos" type="object" class="oe_stat_button" icon="fa-industry" invisible="mo_count == 0">
+                            <field name="mo_count" widget="statinfo" string="MOs"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group col="4">
+                        <field name="company_id" readonly="state != 'draft'"/>
+                        <field name="picking_type_id" readonly="state != 'draft'" domain="[('code', '=', 'mrp_operation'),('company_id','=',company_id)]"/>
+                    </group>
+                    <notebook>
+                        <page string="BoMs">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="bom_id" domain="[('company_id','=',parent.company_id),('type', '=', 'normal')]" context="{'default_company_id': parent.company_id, 'default_type': 'normal'}"/>
+                                    <field name="uom_id"/>
+                                    <field name="quantity"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mrp_batch_mo" model="ir.actions.act_window">
+        <field name="name">Batch MOs</field>
+        <field name="res_model">mrp.batch.mo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mrp_batch_mo" name="Batch MOs" parent="mrp.menu_mrp_manufacturing" action="action_mrp_batch_mo" sequence="10"/>
+
+</odoo>

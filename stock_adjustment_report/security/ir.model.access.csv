@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_inventory_export_validate,access_stock_inventory_export_validate,model_stock_inventory_export,stock_adjustment.group_stock_adjustment_validate,1,1,1,0

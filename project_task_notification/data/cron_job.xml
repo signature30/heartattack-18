@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="cron_deadline_mail" model="ir.cron">
+        <field name="name">Task Deadline Notification</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">model.create_deadline_notifications()</field>
+        <field name="interval_number">1</field>  <!-- Run every 1 day -->
+        <field name="interval_type">days</field>
+    </record>
+
+
+
+    <record id="task_deadline_notification_action" model="ir.actions.server">
+        <field name="name">Task Deadline Notification</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">model.create_mail_activity(records)</field>
+        <field name="usage">base_automation</field>
+        
+    </record>
+
+    <!-- Automation Rule -->
+    <record id="task_deadline_notification_rule" model="base.automation">
+        <field name="name">Task Deadline Notification</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('project.field_project_task__date_deadline'),ref('project_task_notification.field_project_task__have_start_deadline_mail') ] )]"/>
+        <field name="filter_domain">[('date_deadline', '!=', False),('have_start_deadline_mail','=',False)]</field>
+        <field name="active" eval="True"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('task_deadline_notification_action')])]"/>
+    </record>
+</odoo>

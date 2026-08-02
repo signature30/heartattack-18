@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="reverse_view_picking_type_form_inherit" model="ir.ui.view">
+        <field name="name">reverse_view_picking_type_form_inherit</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='create_backorder']" position="after">
+                <field name="use_in_rfq" invisible="code not in 'incoming'"/>
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>

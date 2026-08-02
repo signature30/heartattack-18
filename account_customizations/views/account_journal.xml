@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <record id="view_account_journal_kanban_inherit" model="ir.ui.view">
+            <field name="name">account.journal.kanban.inherit</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//a[@class='o_kanban_manage_toggle_button']/.." position="attributes">
+                    <attribute name="groups">account_customizations.group_show_accounting_overview_kanban</attribute>
+                </xpath>
+                
+            </field>
+        </record>
+    
+    </data>
+</odoo>

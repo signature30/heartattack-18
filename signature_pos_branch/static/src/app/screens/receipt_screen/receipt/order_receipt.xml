@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Inherit OrderReceipt to add Branch Tracking Number -->
+    <t t-name="signature_pos_branch.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <!-- Add Branch Tracking Number before the footer section.
+             Normal orders show their positive sequence number.
+             Void/refund orders (is_void_order=true) show "0 (VOID)" -->
+        <xpath expr="//div[@class='before-footer']" position="before">
+            <div t-if="props.data.branch_tracking_number or props.data.is_void_order"
+                 class="pos-receipt-order-data text-center">
+                <div class="text-center">--------------------------------</div>
+                <div class="fw-bold">
+                    Branch Sequence #:
+                    <span t-esc="props.data.branch_tracking_number"/>
+                    <t t-if="props.data.is_void_order"> (VOID)</t>
+                </div>
+                <div class="text-center">--------------------------------</div>
+            </div>
+            <div t-if="props.data.daily_branch_tracking_number or props.data.is_void_order"
+                 class="pos-receipt-order-data text-center">
+                <div class="text-center">--------------------------------</div>
+                <div class="fw-bold">
+                    Daily Branch Sequence #:
+                    <span t-esc="props.data.daily_branch_tracking_number"/>
+                    <t t-if="props.data.is_void_order"> (VOID)</t>
+                </div>
+                <div class="text-center">--------------------------------</div>
+            </div>
+        </xpath>
+    </t>
+</templates>

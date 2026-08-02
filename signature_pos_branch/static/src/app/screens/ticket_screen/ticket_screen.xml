@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="point_of_sale.TicketScreen" t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension">
+
+        <!-- Add Branch Tracking # column headers before Status column -->
+        <xpath expr="//div[hasclass('header-row')]//div[hasclass('narrow')][1]" position="before">
+            <div class="col p-2">Branch #</div>
+            <div class="col p-2">Daily #</div>
+        </xpath>
+
+        <!-- Add Branch Tracking # data columns in desktop view before Status -->
+        <xpath expr="//div[hasclass('order-row')]//div[hasclass('narrow')][1]" position="before">
+            <div class="col p-2">
+                <div><t t-esc="order.branch_tracking_number or ''"></t></div>
+            </div>
+            <div class="col p-2">
+                <div><t t-esc="order.daily_branch_tracking_number or ''"></t></div>
+            </div>
+        </xpath>
+
+        <!-- Add Branch Tracking # to mobile view after date/status row -->
+        <xpath expr="//div[hasclass('mobileOrderList')]//div[hasclass('orderStatus')]" position="after">
+            <div t-if="order.branch_tracking_number or order.daily_branch_tracking_number" class="ms-2 small text-muted">
+                <span t-if="order.branch_tracking_number">B#<t t-esc="order.branch_tracking_number"></t></span>
+                <span t-if="order.daily_branch_tracking_number" class="ms-2">D#<t t-esc="order.daily_branch_tracking_number"></t></span>
+            </div>
+        </xpath>
+
+    </t>
+
+</templates>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="inherit_stock_inventory_form" model="ir.ui.view">
+        <field name="name">inherit.stock.inventory.form</field>
+        <field name="model">stock.inventory</field>
+        <field name="inherit_id" ref="stock_adjustment.view_inventory_form"/>
+        <field name="arch" type="xml">
+            <button name="action_start" position="after">
+                <button name="export_adjustment" string="Adjustment Report" invisible="state not in ['done','approved']" type="object"
+                        class="oe_highlight" groups="stock_adjustment.group_stock_adjustment_validate"/>
+            </button>
+            <xpath expr="//field[@name='accounting_date']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,13 @@
+<odoo>
+    <data>
+        <!-- Define the Scheduled Action (Cron Job) -->
+        <record id="cron_deadline_exceed" model="ir.cron">
+            <field name="name">Task Deadline Exceeded Notification</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="state">code</field>
+            <field name="code">model._get_deadline_exceeded_tasks()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+        </record>
+    </data>
+</odoo>

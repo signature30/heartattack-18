@@ -1,0 +1,17 @@
+.ordertype-div{
+    overflow: auto;
+    height: 250px;
+} 
+.ordertypes {
+    border-collapse: collapse;
+    width: 100%;
+}
+.ordertypes td{
+    text-align: left;
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+.o_ordertype_selected_x,.o_ordertype_selected{
+    background: #61adb8;
+    color:white;
+}

@@ -1,0 +1,28 @@
+.discount-type-card {
+    width: 150px;
+    height: 150px;
+    background: #f2f2f2;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.discount-type-card:hover {
+    background: #e6e6e6;
+    transform: scale(1.05);
+}
+.discount-buttons-container {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 100px !important;        /* adjust this number to reduce space */
+}
+.o_dialog .popup-large {
+    width: 900px !important;
+    max-width: 900px !important;
+}

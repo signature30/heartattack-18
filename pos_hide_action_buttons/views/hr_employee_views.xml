@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_employee_form_pos_acccess" model="ir.ui.view">
+        <field name="name">hr.employee.form.pos.access</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <!-- Insert after existing settings container -->
+            <xpath expr="//notebook" position="inside">
+                <page string="POS Buttons Access">
+                    <div class="row mt16 o_settings_container">
+                        <setting string="Hide Customer">
+                            <field name="hide_customer"/>
+                        </setting>
+
+                        <setting string="Hide Kitchen Notes">
+                            <field name="hide_kitchen_note"/>
+                        </setting>
+
+                        <setting string="Hide Quotation Orders">
+                            <field name="hide_quotation_order"/>
+                        </setting>
+
+                        <setting string="Hide eWallet">
+                            <field name="hide_e_wallet"/>
+                        </setting>
+
+                        <setting string="Hide Reward">
+                            <field name="hide_reward"/>
+                        </setting>
+
+                        <setting string="Hide Enter Code">
+                            <field name="hide_enter_code"/>
+                        </setting>
+
+                        <setting string="Hide Split Bill">
+                            <field name="hide_split"/>
+                        </setting>
+
+                        <setting string="Hide Order Type">
+                            <field name="hide_order_type"/>
+                        </setting>
+
+                        <setting string="Hide Discount">
+                            <field name="hide_discount"/>
+                        </setting>
+
+                        <setting string="Hide Bill Button">
+                            <field name="hide_bill"/>
+                        </setting>
+
+                        <setting string="Hide Guests">
+                            <field name="hide_guests"/>
+                        </setting>
+
+                        <setting string="Hide Edit Order Name">
+                            <field name="hide_edit_order_name"/>
+                        </setting>
+
+                        <setting string="Hide Customer Note">
+                            <field name="hide_customer_note"/>
+                        </setting>
+
+                        <setting string="Hide Pricelist">
+                            <field name="hide_pricelist"/>
+                        </setting>
+
+                        <setting string="Hide Refund">
+                            <field name="hide_refund"/>
+                        </setting>
+
+                        <setting string="Hide Tax Button">
+                            <field name="hide_tax"/>
+                        </setting>
+
+                        <setting string="Hide Details Button">
+                            <field name="hide_details"/>
+                        </setting>
+
+                        <setting string="Hide Invoice Button">
+                            <field name="hide_invoice"/>
+                        </setting>
+
+                        <setting string="Hide Print Receipt Button">
+                            <field name="hide_print_receipt"/>
+                        </setting>
+                        <setting string="Has Dine-in Access">
+                            <field name="has_dinein_access"/>
+                        </setting>
+                        <setting string="Hide Cancel Button">
+                            <field name="hide_cancel"/>
+                        </setting>
+                    </div>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_barcode" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.barcode</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_confirm']" position="before">
+                <button name="action_open_barcode_wizard"
+                    string="Barcode Scanner"
+                    type="object"
+                    class="btn-success"
+                    invisible="not allow_scan_barcode or state in ('done', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<odoo>
+    <menuitem id="menu_gate_print_root"
+              name="Gate Print"
+              parent="point_of_sale.menu_point_root"
+              sequence="90"/>
+
+    <menuitem id="menu_gate_print_printers"
+              name="Printers"
+              parent="menu_gate_print_root"
+              action="action_gate_print_printer"
+              sequence="10"/>
+
+    <menuitem id="menu_gate_print_rules"
+              name="Routing Rules"
+              parent="menu_gate_print_root"
+              action="action_gate_print_rule"
+              sequence="20"/>
+</odoo>

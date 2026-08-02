@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_pos_branch_form" model="ir.ui.view">
+        <field name="name">pos.branch.form</field>
+        <field name="model">pos.branch</field>
+        <field name="arch" type="xml">
+            <form string="POS Branch">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(point_of_sale.action_pos_config_kanban)d"
+                                type="action"
+                                class="oe_stat_button"
+                                icon="fa-desktop"
+                                context="{'search_default_branch_id': id}">
+                            <field name="pos_config_count" widget="statinfo" string="POS"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g., Main Branch, Downtown, Airport"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tracking Number Sequence" name="tracking_sequence">
+                            <group>
+                                <group string="Sequence Range">
+                                    <field name="start_sequence"/>
+                                    <field name="end_sequence"/>
+                                    <field name="current_sequence" readonly="1"/>
+                                </group>
+                                <group string="Auto Reset">
+                                    <field name="day_start" widget="float_time"
+                                           help="Time when the sequence resets daily (e.g., 6:00 for 6 AM, 18:30 for 6:30 PM)"/>
+                                    <field name="last_reset_date" readonly="1"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-info" role="alert">
+                                <strong>How it works:</strong>
+                                <ul>
+                                    <li>Each POS order will get a tracking number from <strong>Start Sequence</strong> to <strong>End Sequence</strong></li>
+                                    <li>When reaching <strong>End Sequence</strong>, the sequence cycles back to <strong>Start Sequence</strong></li>
+                                    <li>At <strong>Day Start Time</strong>, the sequence automatically resets to <strong>Start Sequence</strong></li>
+                                    <li>The reset is independent of POS session open/close</li>
+                                </ul>
+                            </div>
+                        </page>
+                        <page string="Daily Tracking Sequence" name="daily_tracking_sequence" invisible="1">
+                            <group>
+                                <group string="Daily Sequence">
+                                    <field name="current_daily_sequence" readonly="1"/>
+                                    <field name="last_daily_reset_date" readonly="1"/>
+                                </group>
+                                <group string="Day Start Configuration">
+                                    <field name="day_start" widget="float_time"
+                                           help="Time when the daily sequence resets (e.g., 6:00 for 6 AM, 18:30 for 6:30 PM)"
+                                           readonly="1"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-info" role="alert">
+                                <strong>How Daily Tracking Works:</strong>
+                                <ul>
+                                    <li>Each POS order gets a unique daily tracking number starting from <strong>1</strong></li>
+                                    <li>The sequence increments with each order (1, 2, 3, ...) with no upper limit</li>
+                                    <li>At <strong>Day Start Time</strong>, the sequence automatically resets back to <strong>1</strong></li>
+                                    <li>This sequence is shared across all POS sessions within the same branch</li>
+                                    <li>Perfect for daily order counting and tracking</li>
+                                </ul>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- list View -->
+    <record id="view_pos_branch_list" model="ir.ui.view">
+        <field name="name">pos.branch.list</field>
+        <field name="model">pos.branch</field>
+        <field name="arch" type="xml">
+            <list string="POS Branches">
+                <field name="name"/>
+                <field name="pos_config_count" string="POS Count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_pos_branch_search" model="ir.ui.view">
+        <field name="name">pos.branch.search</field>
+        <field name="model">pos.branch</field>
+        <field name="arch" type="xml">
+            <search string="Search POS Branch">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_pos_branch" model="ir.actions.act_window">
+        <field name="name">POS Branches</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">pos.branch</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pos_branch_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first POS branch
+            </p>
+            <p>
+                Branches help you organize and analyze your Point of Sale operations by location or division.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_pos_branch"
+              name="Branches"
+              parent="point_of_sale.menu_point_config_product"
+              action="action_pos_branch"
+              sequence="5"/>
+</odoo>

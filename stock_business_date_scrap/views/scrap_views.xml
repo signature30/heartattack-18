@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_scrap_form_inherit" model="ir.ui.view">
+        <field name="name">scrap.form.inherit</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_form_view"/>
+        <field name="arch" type="xml">
+            <field name="location_id" position="before">
+                <field name="business_date" readonly="state != 'draft'"/>
+            </field>
+        </field>
+    </record>
+    
+</odoo>

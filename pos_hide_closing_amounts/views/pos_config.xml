@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <record id="view_pos_config_form_inherit" model="ir.ui.view">
+            <field name="name">pos.config.form.inherit</field>
+            <field name="model">pos.config</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_config_kanban"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//div[@t-if='record.last_session_closing_date.value'][2]" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                
+            </field>
+        </record>
+    
+    </data>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_res_config_settings_form_inherit" model="ir.ui.view">
+            <field name="name">res.config.settings.form.inherit</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//block[@id='pos_interface_section']" position="inside">
+                    <setting help="Allow printing multiple copies of the POS receipt per order.">
+                        <field name="allow_print_receipt_per_order"/>
+                        <div class="content-group" invisible= "not allow_print_receipt_per_order">
+                            <field name="number_receipt_printing" required = "allow_print_receipt_per_order"/>
+                        </div>
+                    </setting>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

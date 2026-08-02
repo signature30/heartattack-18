@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="stock_scrap_form_view">
+        <field name="name">stock.scrap.form</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//header//field[@name='state']" position="replace">
+                <field name="state" widget="statusbar" statusbar_visible="draft,factory_manager,accounting,done,refuse" />
+            </xpath>
+
+            <xpath expr="//button[@name='action_validate']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_validate']" position="after">
+                <button name="action_confirm" type="object" string="Confirm" 
+                    invisible="state != 'draft'" 
+                    class="oe_highlight" 
+                    groups="bab_alhara_scrap_control.group_scrap_confirm" />
+                
+                <button name="action_approve_factory_manager" type="object"
+                    string="Factory Manager Approve" invisible="state != 'factory_manager'"
+                    class="oe_highlight"
+                    groups="bab_alhara_scrap_control.group_factory_manager_approve" />
+
+                <button name="action_approve_accounting" type="object" string="Accounting Approve"
+                    invisible="state != 'accounting'"
+                    class="oe_highlight"
+                    groups="bab_alhara_scrap_control.group_accounting_approve"
+                    context="{'not_unlink_on_discard': True}"
+                />
+
+                <button name="action_refuse" type="object" string="Refuse"
+                    invisible="state in ['refuse','done']"
+                    groups="bab_alhara_scrap_control.group_accounting_approve,bab_alhara_scrap_control.group_factory_manager_approve"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

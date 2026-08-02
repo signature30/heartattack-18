@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="point_of_sale.TicketScreen" t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('header-row')]/div[@name='delete']" position="before">
+            <div class="col p-2">Call Center Customer</div>
+        </xpath>
+        <xpath expr="//t[@t-if='!ui.isSmall']//div[hasclass('order-row')]/div[@name='delete']" position="before">
+            <div class="col p-2">
+                <div><t t-esc="order.customer_name or ''"></t></div>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-if='ui.isSmall']//div[hasclass('mobileOrderList')]/div[hasclass('col')][last()]" position="before">
+            <div class="col p-2" t-if="order.customer_name">
+                <div class="text-muted small"><strong>Call Center Customer:</strong> <t t-esc="order.customer_name"></t></div>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

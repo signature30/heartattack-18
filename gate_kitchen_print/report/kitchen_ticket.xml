@@ -1,0 +1,12 @@
+<odoo>
+  <!-- ir.actions.report record (Odoo 19 CE safe) -->
+  <record id="report_gate_kitchen_ticket" model="ir.actions.report">
+    <field name="name">Kitchen/Prep Ticket</field>
+    <field name="model">pos.order</field>
+    <field name="report_type">qweb-pdf</field>
+    <!-- report_name points to the QWeb template -->
+    <field name="report_name">gate_kitchen_print.kitchen_ticket</field>
+    <field name="report_file">gate_kitchen_print.kitchen_ticket</field>
+    <field name="print_report_name">'Ticket - %s' % (object.name)</field>
+  </record>
+</odoo>

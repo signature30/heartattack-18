@@ -1,0 +1,63 @@
+<odoo>
+    <record id="action_gate_print_rule" model="ir.actions.act_window">
+        <field name="name">Routing Rules</field>
+        <field name="res_model">gate.print.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+	<record id="view_gate_print_rule_list" model="ir.ui.view">
+	  <field name="name">gate.print.rule.list</field>
+	  <field name="model">gate.print.rule</field>
+	  <field name="arch" type="xml">
+		<list string="Routing Rules" editable="bottom" default_order="sequence,id">
+		  <field name="sequence" widget="handle"/>
+		  <field name="name"/>
+		  <field name="enabled"/>
+		  <field name="product_id"/>
+		  <field name="pos_categ_id"/>
+		  <field name="printer_id"/>
+		  <field name="company_id" groups="base.group_multi_company"/>
+		</list>
+	  </field>
+	</record>
+
+    <record id="view_gate_print_rule_form" model="ir.ui.view">
+        <field name="name">gate.print.rule.form</field>
+        <field name="model">gate.print.rule</field>
+        <field name="arch" type="xml">
+            <form string="Routing Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="enabled"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="printer_id"/>
+                        </group>
+                    </group>
+
+                    <separator string="Match" />
+
+                    <group>
+                        <group>
+                            <field name="product_id"/>
+                            <div class="text-muted">If set, overrides POS Category routing for that product.</div>
+                        </group>
+                        <group>
+                            <field name="pos_categ_id"/>
+                            <div class="text-muted">If product is empty, match by POS Category (including parents).</div>
+                        </group>
+                    </group>
+
+                    <separator string="Priority Tip" />
+                    <group>
+                        <div class="text-muted">Use smaller Sequence for product overrides (e.g. 1) and higher for category rules (e.g. 10/20).</div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

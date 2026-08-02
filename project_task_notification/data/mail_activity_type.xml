@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="exceeded_deadline_activity" model="mail.activity.type">
+        <field name="name">Exceeded Deadline</field>
+        <field name="category">default</field>
+        <field name="res_model">project.task</field>
+        <field name="icon">fa-calendar</field>
+    </record>
+</odoo>

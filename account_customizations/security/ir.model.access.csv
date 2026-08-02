@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kitchen_printer_configuration,kitchen_printer_configuration,model_kitchen_printer_configuration,,1,1,1,1
+access_kitchen_printer_categories,kitchen_printer_categories,model_kitchen_printer_categories,,1,1,1,1
+

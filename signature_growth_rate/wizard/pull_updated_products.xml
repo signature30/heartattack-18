@@ -1,0 +1,24 @@
+<odoo>
+
+    <record id="pull_updated_products_form" model="ir.ui.view">
+        <field name="name">pull.updated.products.form</field>
+        <field name="model">pull.updated.products</field>
+        <field name="arch" type="xml">
+            <form string="Adjustment Export">
+                <footer>
+                    <button string="Pull Updated Products" type="object" name="pull_updated_products" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="pull_updated_products_action" model="ir.actions.act_window">
+        <field name="name">Pull Updated Products</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">pull.updated.products</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

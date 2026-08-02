@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_stock_inventory_tree_inherit" model="ir.ui.view">
+        <field name="name">stock.inventory.tree.inherit</field>
+        <field name="model">stock.inventory</field>
+        <field name="inherit_id" ref="stock_adjustment.view_inventory_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_rfq" type="object" string="Create RFQ" groups="rfq_creation.group_see_create_rfq_button"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_stock_inventory_form_inherit">
+        <field name="name">stock.inventory.form.inherit</field>
+        <field name="model">stock.inventory</field>
+        <field name="inherit_id" ref="stock_adjustment.view_inventory_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location_ids']" position="before">
+                <field name="sequence"/>
+            </xpath>
+
+            <xpath expr="//button[@name='action_get_account_moves']" position="after">
+                <field name="rfq_id" invisible="1"/>
+                <button string="RFQ" type="object" name="get_rfq" class="oe_stat_button" icon="fa-shopping-cart" invisible="rfq_id == False" groups="rfq_creation.group_see_create_rfq_button"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

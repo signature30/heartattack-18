@@ -1,0 +1,49 @@
+<odoo>
+    <record id="action_gate_print_printer" model="ir.actions.act_window">
+        <field name="name">Printers</field>
+        <field name="res_model">gate.print.printer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+	<record id="view_gate_print_printer_list" model="ir.ui.view">
+	  <field name="name">gate.print.printer.list</field>
+	  <field name="model">gate.print.printer</field>
+	  <field name="arch" type="xml">
+		<list string="Printers" default_order="printer_type,name">
+		  <field name="name"/>
+		  <field name="printer_type"/>
+		  <field name="cups_queue"/>
+		  <field name="company_id" groups="base.group_multi_company"/>
+		  <field name="active"/>
+		</list>
+	  </field>
+	</record>
+
+
+    <record id="view_gate_print_printer_form" model="ir.ui.view">
+        <field name="name">gate.print.printer.form</field>
+        <field name="model">gate.print.printer</field>
+        <field name="arch" type="xml">
+            <form string="Printer">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="Kitchen Printer 1"/>
+                            <field name="printer_type"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="cups_queue" placeholder="kitchen_1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+					  <div class="text-muted">
+						CUPS queue must exist on print server (lpstat -p). Use RAW queues for ESC/POS.
+					  </div>
+					</group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

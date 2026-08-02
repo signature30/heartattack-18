@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_hide_action_buttons.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <!-- Hide Internal Note button from main view - it's already in Actions dialog -->
+        <xpath expr="//t[@t-if='!props.showRemainingButtons || (ui.isSmall and props.showRemainingButtons)']" position="replace">
+            <!-- Internal Note button hidden from main view, accessible via Actions button -->
+        </xpath>        
+        <!-- Pricelist Button -->
+        <xpath expr="//button[@t-on-click='() => this.clickPricelist()']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_pricelist and !pos.get_cashier().hide_pricelist
+            </attribute>
+        </xpath>
+        <!-- Refund Button -->
+        <xpath expr="//button[@t-on-click='() => this.clickRefund()']" position="attributes">
+            <attribute name="t-if">
+               isRefundVisible
+            </attribute>
+        </xpath>
+
+        <!-- Tax Button -->
+        <xpath expr="//button[@t-on-click='() => this.clickFiscalPosition()']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_tax and !pos.get_cashier().hide_tax
+            </attribute>
+        </xpath>
+
+        <!-- Quotation/Order Button -->
+        <xpath expr="//button[@t-on-click='() => this.onClickQuotation()']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_quotation_order and !pos.get_cashier().hide_quotation_order
+            </attribute>
+        </xpath>
+
+        <!-- eWallet Button -->
+        <xpath expr="//button[@t-on-click='onClickWallet']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_e_wallet and !pos.get_cashier().hide_e_wallet
+            </attribute>
+        </xpath>
+
+        <!-- Reward Button -->
+        <xpath expr="//button[@t-on-click='() => this.clickRewards()']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_reward and !pos.get_cashier().hide_reward
+            </attribute>
+        </xpath>
+
+        <!-- Enter Code Button -->
+        <xpath expr="//button[@t-on-click='() => this.clickPromoCode()']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_enter_code and !pos.get_cashier().hide_enter_code
+            </attribute>
+        </xpath>
+
+        <!-- Split Button -->
+        <xpath expr="//button[@t-att-disabled='pos.get_order()?.get_orderlines()?.reduce((sum, line) => sum + line.qty, 0) lt 2']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_split and !pos.get_cashier().hide_split
+            </attribute>
+        </xpath>
+
+        <!-- Bill Button -->
+        <xpath expr="//button[@t-on-click='clickPrintBill']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_bill and !pos.get_cashier().hide_bill
+            </attribute>
+        </xpath>
+
+        <!-- Guests Button -->
+        <xpath expr="//button[@t-on-click='clickTableGuests']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_guests and !pos.get_cashier().hide_guests
+            </attribute>
+        </xpath>
+
+        <!-- Edit Order Name Button -->
+        <xpath expr="//button[@t-on-click='() => this.editFloatingOrderName(this.pos.get_order())']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_edit_order_name and !pos.get_cashier().hide_edit_order_name
+            </attribute>
+        </xpath>
+        
+        <!-- Discount Button -->
+        <xpath expr="//button[@t-on-click='() => this.clickDiscount()']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_discount and !pos.get_cashier().hide_discount
+            </attribute>
+        </xpath>
+
+        <!-- Order Type Button -->
+        <xpath expr="//button[@t-on-click='() => this.onClickAddOrderType()']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_order_type and !pos.get_cashier().hide_order_type
+            </attribute>
+        </xpath>
+
+        <!-- Cancel Button -->
+        <xpath expr="//button[@t-on-click='() => this.pos.onDeleteOrder(this.pos.get_order())']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_cancel and !pos.get_cashier().hide_cancel
+            </attribute>
+        </xpath>        
+    </t>
+    <!-- Customer Button -->
+    <t t-name="pos_hide_action_buttons.SelectPartnerButton" t-inherit="point_of_sale.SelectPartnerButton" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='() => this.pos.selectPartner()']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_customer and !pos.get_cashier().hide_customer
+           </attribute>
+       </xpath>
+   </t>
+    <!-- Customer Note Button -->
+    <t t-name="pos_hide_action_buttons.OrderlineNoteButton" t-inherit="point_of_sale.OrderlineNoteButton" t-inherit-mode="extension">
+         <xpath expr="//button[@t-att-disabled='!pos.get_order()?.get_selected_orderline()']" position="attributes">
+             <attribute name="t-if">
+                !pos.config.hide_customer_note and !pos.get_cashier().hide_customer_note
+             </attribute>
+         </xpath>
+     </t>
+
+    <!-- Ticket Screen  -->
+    <t t-name="pos_hide_action_buttons.TicketScreen" t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension">
+        <!-- Refund Button  -->
+        <xpath expr="//ActionpadWidget" position="attributes">
+            <attribute name="t-if">
+               isRefundVisible
+            </attribute>
+        </xpath>
+        <!-- Details Button -->
+        <xpath expr="//button[@t-on-click='() => this.pos.orderDetails(_selectedSyncedOrder)']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_details and !pos.get_cashier().hide_details
+           </attribute>
+        </xpath>
+        <!-- Invoice Button  -->
+        <xpath expr="//InvoiceButton" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_invoice and !pos.get_cashier().hide_invoice
+            </attribute>
+        </xpath>
+        <!-- Print Receipt Button -->
+        <xpath expr="//button[@t-on-click='() => doPrint.call(_selectedSyncedOrder)']" position="attributes">
+            <attribute name="t-if">
+               !pos.config.hide_print_receipt and !pos.get_cashier().hide_print_receipt
+           </attribute>
+        </xpath>     
+    </t>
+    
+</templates>

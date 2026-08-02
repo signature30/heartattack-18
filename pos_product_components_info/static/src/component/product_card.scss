@@ -1,0 +1,25 @@
+.product-information-tag-left {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 30px 30px 0 0;
+    border-color: #f37a17d7 transparent transparent transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    
+    text-align: center;
+    border-top-left-radius: $border-radius-lg;
+}
+
+.product-information-tag-logo-left {
+    position: absolute;
+    left: 3px;     // Move inside the visible red triangle
+    bottom: 14px;
+    color: rgb(255, 255, 255);
+    font-size: 11px;
+}
+
+.red-tag-left {
+    border-color: #e75b5b63 transparent transparent transparent;
+}
